@@ -311,3 +311,48 @@ class TesseramentoDettaglioResponse(BaseModel):
     pagamenti: list[PagamentoTesseraBreve]
     eliminabile: bool
     motivo_non_eliminabile: str | None
+
+
+# ─── Anagrafica soci (dirigenza) ──────────────────────────────────────────────
+
+
+class TesseraBreve(BaseModel):
+    tessera_id: UUID
+    numero_tessera: str
+    categoria: str
+    stato: str
+    anno_sportivo: str | None
+
+
+class SocioAnagraficaRiga(BaseModel):
+    socio_id: UUID
+    nome: str
+    cognome: str
+    codice_fiscale: str
+    email: str | None                       # None per i minori (email sintetica, non reale)
+    is_minor: bool
+    tessere: int
+    tessere_attive: list[str]               # categorie delle tessere attive
+
+
+class SocioAnagraficaPagina(BaseModel):
+    items: list[SocioAnagraficaRiga]
+    total: int
+    page: int
+    limit: int
+
+
+class SocioAnagraficaDettaglio(BaseModel):
+    socio_id: UUID
+    nome: str
+    cognome: str
+    codice_fiscale: str
+    data_nascita: date
+    email: str | None
+    telefono: str | None
+    indirizzo: str | None
+    is_minor: bool
+    tutore: str | None                      # nome e cognome del tutore, per i minori
+    account: bool                           # ha un accesso (Keycloak) collegato
+    created_at: datetime
+    tessere: list[TesseraBreve]

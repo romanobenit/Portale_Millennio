@@ -72,6 +72,7 @@ async def global_exception_handler(request: Request, exc: Exception):
 
 # ─── Routers ──────────────────────────────────────────────────────────────────
 from modules.soci.router import router as soci_router
+from modules.soci.dirigenza_router import anagrafica_router as dirigenza_anagrafica_router
 from modules.soci.dirigenza_router import router as dirigenza_tesseramenti_router
 from modules.soci.tessere_router import router as tessere_router
 from modules.calendario.router import router as calendario_router
@@ -90,6 +91,7 @@ PREFIX = "/api/v1"
 
 app.include_router(soci_router, prefix=PREFIX)
 app.include_router(dirigenza_tesseramenti_router, prefix=PREFIX)
+app.include_router(dirigenza_anagrafica_router, prefix=PREFIX)
 app.include_router(tessere_router, prefix=PREFIX)
 app.include_router(calendario_router, prefix=PREFIX)
 app.include_router(nft_router, prefix=PREFIX)
