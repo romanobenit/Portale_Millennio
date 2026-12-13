@@ -511,6 +511,13 @@ checksum e unico, data di nascita solo per maggiorenni e senza renderli minorenn
 erogazione liberale): quelle si sospendono; i checkout mai completati spariscono con la tessera. Il socio resta in
 anagrafica (per cancellarlo c'è la procedura GDPR). Nei log solo id e nomi dei campi.
 
+**Anagrafica soci (dirigenza)** (`modules/soci/anagrafica_dirigenza.py`, `GET /dirigenza/soci?q=&page=&limit=`,
+`GET|PATCH /dirigenza/soci/{socio_id}`; UI `/dirigenza/soci`): elenco di **tutti** i soci, anche senza tessera
+(registrati sul sito, abbinati ai risultati del pickleball), con ricerca per nome, cognome, email o CF. Correzione
+dell'anagrafica con le **stesse regole** di «Modifica» (funzione comune `modifica_anagrafica`); pulsante per le
+iniziali maiuscole. Per i minori l'email (sintetica) non si mostra e si vede il tutore. Le tessere si correggono da
+Tesseramenti.
+
 **Importazione tesserati da file** (`POST /soci/tesseramento-in-sede/import`, staff/dirigenza; UI in
 Tesseramenti → «Importa da file»): CSV con una categoria per file (no `community`, che richiede la tessera
 esterna). Parser in `modules/soci/import_tesserati.py`: accetta il CSV di Excel (`;` o `,`, UTF-8/BOM o

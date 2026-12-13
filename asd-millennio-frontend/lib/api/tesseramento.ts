@@ -396,3 +396,58 @@ export async function aggiornaQuota(
   const { data } = await apiClient.put<Quota>(`/dirigenza/quote-tessera/${id}`, payload);
   return data;
 }
+
+// ─── Anagrafica soci (dirigenza) ──────────────────────────────────────────────
+
+export interface SocioAnagraficaRiga {
+  socio_id: string;
+  nome: string;
+  cognome: string;
+  codice_fiscale: string;
+  email: string | null; // null per i minori
+  is_minor: boolean;
+  tessere: number;
+  tessere_attive: string[];
+}
+
+export interface SocioAnagraficaPagina {
+  items: SocioAnagraficaRiga[];
+  total: number;
+  page: number;
+  limit: number;
+}
+
+export interface SocioAnagraficaDettaglio {
+  socio_id: string;
+  nome: string;
+  cognome: string;
+  codice_fiscale: string;
+  data_nascita: string;
+  email: string | null;
+  telefono: string | null;
+  indirizzo: string | null;
+  is_minor: boolean;
+  tutore: string | null;
+  account: boolean;
+  created_at: string;
+  tessere: { tessera_id: string; numero_tessera: string; categoria: string; stato: string; anno_sportivo: string | null }[];
+}
+
+export type ModificaAnagrafica = NonNullable<ModificaTesseramento["socio"]>;
+
+export async function fetchAnagraficaSoci(q: string, page = 1, limit = 20): Promise<SocioAnagraficaPagina> {
+  const { data } = await apiClient.get<SocioAnagraficaPagina>("/dirigenza/soci", {
+    params: { ...(q.trim() ? { q: q.trim() } : {}), page, limit },
+  });
+  return data;
+}
+
+export async function fetchAnagraficaSocio(socioId: string): Promise<SocioAnagraficaDettaglio> {
+  const { data } = await apiClient.get<SocioAnagraficaDettaglio>(`/dirigenza/soci/${socioId}`);
+  return data;
+}
+
+export async function modificaAnagraficaSocio(socioId: string, modifica: ModificaAnagrafica): Promise<SocioAnagraficaDettaglio> {
+  const { data } = await apiClient.patch<SocioAnagraficaDettaglio>(`/dirigenza/soci/${socioId}`, modifica);
+  return data;
+}
