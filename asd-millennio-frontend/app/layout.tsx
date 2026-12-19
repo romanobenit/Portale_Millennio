@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
+import { Analytics } from "@/components/site/Analytics";
 import { siteConfig } from "@/lib/site";
 
 // Font self-hosted (next/font): nessuna richiesta a CDN esterni → CSP `font-src 'self'` ok.
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Salta al contenuto
         </a>
         <Providers>{children}</Providers>
+        <Analytics />
       </body>
     </html>
   );
