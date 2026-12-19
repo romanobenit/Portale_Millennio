@@ -27,6 +27,8 @@ const cercaSoci = async (q: string) => (await cercaGiocatoriDirigenza(q)).filter
 function SchedaOspite({ o, onCambiato }: { o: Ospite; onCambiato: () => void }) {
   const [modifica, setModifica] = useState(false);
   const [collega, setCollega] = useState(false);
+  const [nome, setNome] = useState(o.nome);
+  const [cognome, setCognome] = useState(o.cognome);
   const [club, setClub] = useState(o.club ?? "");
   const [email, setEmail] = useState(o.email ?? "");
   const [sesso, setSesso] = useState(o.sesso ?? "");
@@ -107,6 +109,14 @@ function SchedaOspite({ o, onCambiato }: { o: Ospite; onCambiato: () => void }) 
         <div className="mt-3 rounded-lg bg-gray-50 p-3">
           <div className="grid gap-3 sm:grid-cols-4">
             <label className="block text-xs font-medium text-gray-600 sm:col-span-2">
+              Nome
+              <input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={60} className={input} />
+            </label>
+            <label className="block text-xs font-medium text-gray-600 sm:col-span-2">
+              Cognome
+              <input value={cognome} onChange={(e) => setCognome(e.target.value)} maxLength={60} className={input} />
+            </label>
+            <label className="block text-xs font-medium text-gray-600 sm:col-span-2">
               Club
               <input value={club} onChange={(e) => setClub(e.target.value)} maxLength={120} className={input} />
             </label>
@@ -130,8 +140,10 @@ function SchedaOspite({ o, onCambiato }: { o: Ospite; onCambiato: () => void }) 
           <p className="mt-2 text-xs text-gray-500">
             Inserisci l&apos;email solo se il giocatore ha accettato di essere contattato dall&apos;associazione.
           </p>
-          <button type="button" disabled={busy} className={btnPrimario + " mt-3"}
+          <button type="button" disabled={busy || !nome.trim() || !cognome.trim()} className={btnPrimario + " mt-3"}
             onClick={() => esegui(() => aggiornaOspite(o.id, {
+              nome: nome.trim().replace(/\s+/g, " "),
+              cognome: cognome.trim().replace(/\s+/g, " "),
               club: club.trim() || null,
               email: email.trim() || null,
               sesso: (sesso || null) as Ospite["sesso"],

@@ -481,6 +481,10 @@ class TorneiService:
         for campo, valore in dati.model_dump(exclude_unset=True).items():
             if valore is None and campo in ("nome", "cognome", "nascosto_in_classifica"):
                 continue
+            if campo in ("nome", "cognome"):
+                valore = " ".join(valore.split())
+                if not valore:
+                    raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, detail=f"Il campo {campo} è obbligatorio")
             setattr(o, campo, valore)
         await self.db.flush()
         return (await self._ospiti_response([o]))[0]
