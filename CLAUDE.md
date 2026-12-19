@@ -549,6 +549,10 @@ scope community social, moneta della community, trasferimenti fra soci e preliev
   del formato, sotto advisory lock: `rating_prima`/`rating_dopo` di ogni partita sono derivati.
 - Classifica dei soci (autenticati): nomi abbreviati "Mario R.", **esclusi i minori** e chi ha tolto
   `visibile_in_classifica`. La dirigenza vede la classifica completa con i nomi per esteso.
+- **Classifica pubblica** (`GET /pickleball/classifica-pubblica?formato=&limit=`, senza accesso; pagina
+  `/classifica-pickleball` nel menu del sito al posto di "Corsi", top 5 in home): stesse esclusioni della classifica
+  dei soci (minori, profili nascosti, inattivi, ospiti), solo posizione, nome abbreviato, punteggio, partite,
+  vittorie e "provvisorio" — niente id, DUPR, filtri per sesso/età.
 - Profilo atleta: obiettivi (punteggio singolo/doppio, partite al mese) e **DUPR dichiarato** dal socio
   (solo mostrato accanto all'Elo, mai calcolato). Dashboard socio `/dashboard/pickleball`, dirigenza
   `/dirigenza/pickleball`.

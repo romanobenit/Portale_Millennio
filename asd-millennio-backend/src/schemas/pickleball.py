@@ -103,6 +103,17 @@ class RigaClassifica(BaseModel):
     inattivo: bool = False
 
 
+class RigaClassificaPubblica(BaseModel):
+    """Riga della classifica sul sito pubblico: solo nome abbreviato e numeri, nessun identificativo."""
+
+    posizione: int
+    nome: str
+    rating: float
+    partite: int
+    vittorie: int
+    provvisorio: bool
+
+
 class PuntoAndamento(BaseModel):
     data: date
     rating: float

@@ -447,3 +447,24 @@ export function leggiPunteggi(testo: string): number[][] | null {
   }
   return out;
 }
+
+// ── sito pubblico ────────────────────────────────────────────────────────────
+
+export interface RigaClassificaPubblica {
+  posizione: number;
+  nome: string; // abbreviato: "Mario R."
+  rating: number;
+  partite: number;
+  vittorie: number;
+  provvisorio: boolean;
+}
+
+/** Classifica del sito pubblico (nessun accesso richiesto). */
+export async function fetchClassificaPubblica(formato: Formato, limit = 50): Promise<RigaClassificaPubblica[]> {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/pickleball/classifica-pubblica?formato=${formato}&limit=${limit}`,
+    { cache: "no-store" },
+  );
+  if (!res.ok) throw new Error("Impossibile caricare la classifica");
+  return res.json();
+}
