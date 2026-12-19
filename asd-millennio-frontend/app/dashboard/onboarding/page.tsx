@@ -20,6 +20,17 @@ import {
 import toast from "react-hot-toast";
 import { clsx } from "clsx";
 
+/** Dati facoltativi chiesti alla registrazione (attributi Keycloak nel token): telefono e sport d'interesse. */
+function datiRegistrazione(): { telefono: string; sport: string[] } {
+  const t = getKeycloak().tokenParsed as Record<string, unknown> | undefined;
+  const telefono = typeof t?.telefono === "string" ? t.telefono.trim() : "";
+  const raw = t?.sport_interesse;
+  const sport = (Array.isArray(raw) ? raw : typeof raw === "string" ? [raw] : []).filter(
+    (v): v is string => typeof v === "string",
+  );
+  return { telefono, sport };
+}
+
 const CATEGORIE: { value: string; label: string }[] = [
   { value: "volley", label: "Pallavolo" },
   { value: "badminton", label: "Badminton" },
@@ -64,7 +75,7 @@ export default function OnboardingPage() {
           cognome: socio.cognome,
           data_nascita: socio.data_nascita,
           codice_fiscale: socio.codice_fiscale,
-          telefono: socio.telefono ?? "",
+          telefono: socio.telefono || datiRegistrazione().telefono,
         }));
         setStep(1);
         try {
@@ -75,14 +86,21 @@ export default function OnboardingPage() {
               .map((t) => t.sport)
           );
           setCategorieOccupate(occupate);
-          const primaLibera = CATEGORIE.find((c) => !occupate.has(c.value));
+          const preferite = datiRegistrazione().sport;
+          const primaLibera =
+            CATEGORIE.find((c) => preferite.includes(c.value) && !occupate.has(c.value)) ??
+            CATEGORIE.find((c) => !occupate.has(c.value));
           if (primaLibera) setCategoria(primaLibera.value);
         } catch {
           // Non bloccante: se il controllo fallisce si lasciano tutte le categorie selezionabili.
         }
       })
       .catch(() => {
-        // Nessun profilo ancora: primo accesso, si parte dallo step 0.
+        // Nessun profilo ancora: primo accesso, si parte dallo step 0 con i dati della registrazione.
+        const { telefono, sport } = datiRegistrazione();
+        if (telefono) setForm((f) => ({ ...f, telefono: f.telefono || telefono }));
+        const scelta = CATEGORIE.find((c) => sport.includes(c.value));
+        if (scelta) setCategoria(scelta.value);
       })
       .finally(() => setCheckingProfilo(false));
   }, []);
