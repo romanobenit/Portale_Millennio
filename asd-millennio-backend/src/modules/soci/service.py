@@ -4,7 +4,7 @@ from datetime import date, datetime, timezone
 from uuid import UUID
 
 from fastapi import HTTPException, UploadFile, status
-from sqlalchemy import select
+from sqlalchemy import delete, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.config import get_settings
@@ -12,6 +12,7 @@ from core.logger import logger
 from models.consenso import Consenso
 from models.socio import Socio
 from models.tessera import Tessera
+from models.voucher import ImmagineVoucher, Voucher
 from models.wallet import WalletCustodiale
 from modules.soci.repository import SociRepository
 from schemas.consensi import ConsensoResponse
@@ -186,6 +187,14 @@ class SociService:
         if wallet:
             wallet.encrypted_private_key = ""
             wallet.wallet_address = f"rimosso-{ts}"
+
+        # Voucher premio: restano come registro, ma senza grafica (riporta il nome) e fuori dalla home.
+        voucher_ids = (await self.db.execute(select(Voucher.id).where(Voucher.socio_id == socio_id))).scalars().all()
+        if voucher_ids:
+            await self.db.execute(delete(ImmagineVoucher).where(ImmagineVoucher.voucher_id.in_(voucher_ids)))
+            await self.db.execute(
+                update(Voucher).where(Voucher.id.in_(voucher_ids)).values(visibile_in_home=False, immagine_at=None)
+            )
 
         await self.db.flush()
         logger.info("Socio %s pseudoanonimizzato per richiesta GDPR Art.17", socio_id)

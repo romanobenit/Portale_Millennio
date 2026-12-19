@@ -591,6 +591,15 @@ scope community social, moneta della community, trasferimenti fra soci e preliev
   conferma/annulla, `tornei` CRUD + `import` + `piazzamenti`, `ospiti` + `invita`/`collega`, `config`).
   UI dirigenza a schede: Panoramica, Tornei, Ospiti, Impostazioni.
 
+**Voucher premio** (`modules/voucher/`, tabelle `voucher` e `immagini_voucher`; Dicembre 2026): premi dei tornei
+(es. «1 ingresso o 1 lezione di pickleball», con data di validità). La dirigenza li assegna da `/dirigenza/voucher` a un
+**socio o a un ospite** (uno solo dei due, vincolo in DB), carica la grafica (ricompressa come le locandine) e li segna
+**usati** (ingresso/lezione), con ripristino e annullo; «scaduto» si ricava dalla data. Il socio li vede in
+`/dashboard/voucher`. Quando un ospite viene collegato al socio i suoi voucher passano al socio; un ospite con voucher non
+si può eliminare. In home (`GET /voucher/home`, sezione «I premiati del torneo») finché validi e con `visibile_in_home`:
+grafica + nome abbreviato, mai minori, ospiti nascosti dalla classifica o soci cancellati (la procedura GDPR toglie grafica
+e visibilità). Non è credito interno: niente valore in euro, niente trasferimenti.
+
 **Credito interno** (`modules/credito/`, tabella `movimenti_credito`): un **registro**, non una moneta.
 - Si usa **solo per servizi dell'associazione** (per ora gli ingressi agli eventi). **Niente trasferimenti
   fra soci, niente prelievi, nessun circuito esterno**: non aggiungerli senza verifica normativa e decisione

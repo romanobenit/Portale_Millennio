@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from uuid import UUID
 
 from fastapi import HTTPException, status
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.config import get_settings
@@ -30,6 +30,7 @@ from models.pickleball import (
     TorneoPickleball,
 )
 from models.socio import Socio
+from models.voucher import Voucher
 from modules.eventi.email import _invia, _layout
 from modules.pickleball import import_risultati
 from modules.pickleball.import_risultati import normalizza_nome
@@ -547,6 +548,10 @@ class TorneiService:
                 await self.db.delete(p)
             else:
                 p.socio_id, p.ospite_id = socio_id, None
+        # I voucher premio dell'ospite passano al socio (mai persi con l'eliminazione dell'ospite).
+        await self.db.execute(
+            update(Voucher).where(Voucher.ospite_id == o.id).values(socio_id=socio_id, ospite_id=None)
+        )
         await self.db.flush()
         await self.db.delete(o)
         await self.db.flush()
@@ -563,6 +568,13 @@ class TorneiService:
             raise HTTPException(
                 status.HTTP_409_CONFLICT,
                 detail="L'ospite ha partite registrate: eliminale prima o collegalo a un socio.",
+            )
+        if (await self.db.execute(
+            select(func.count()).select_from(Voucher).where(Voucher.ospite_id == o.id)
+        )).scalar_one():
+            raise HTTPException(
+                status.HTTP_409_CONFLICT,
+                detail="L'ospite ha dei voucher premio: collegalo a un socio invece di eliminarlo.",
             )
         await self.db.delete(o)
         await self.db.flush()

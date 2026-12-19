@@ -22,6 +22,7 @@ from models.socio import Socio
 from models.tessera import Tessera
 from models.tessera_esterna import TesseraEsterna
 from models.tracker import ContattoTracker, CostoIstruttore, MembroTracker, StatoContattoStorico
+from models.voucher import ImmagineVoucher, Voucher
 from models.wallet import WalletCustodiale
 from models.webhook_log import WebhookLog
 
@@ -57,4 +58,6 @@ __all__ = [
     "MovimentoCredito",
     "RatingPickleball",
     "ProfiloAtleta",
+    "Voucher",
+    "ImmagineVoucher",
 ]
