@@ -84,14 +84,14 @@ async def classifica_pubblica(
     db: AsyncSession = Depends(get_db, scope="function"),
 ):
     """
-    Classifica per il sito pubblico (nessun accesso richiesto). Stesse esclusioni della classifica dei
-    soci (minori, profili nascosti, inattivi, ospiti) e nomi abbreviati; niente id, DUPR o filtri per
-    sesso/età.
+    Classifica per il sito pubblico (nessun accesso richiesto). Stessa classifica dei soci (esclusi
+    minori, profili nascosti e inattivi; ospiti marcati come tali) con nomi abbreviati; niente id, DUPR
+    o filtri per sesso/età.
     """
     righe = await PickleballService(db).classifica(formato, limite=limit)
     return [
         RigaClassificaPubblica(
-            posizione=r.posizione, nome=r.nome, rating=r.rating, partite=r.partite,
+            posizione=r.posizione, nome=r.nome, ospite=r.ospite, rating=r.rating, partite=r.partite,
             vittorie=r.vittorie, provvisorio=r.provvisorio,
         )
         for r in righe

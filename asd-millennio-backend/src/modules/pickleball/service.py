@@ -44,10 +44,15 @@ from schemas.pickleball import (
 FORMATI = ("singolo", "doppio")
 
 
-def nome_breve(s: Socio) -> str:
+def nome_breve(s: Socio | GiocatoreOspite) -> str:
     nome = " ".join((s.nome or "").split())
     cognome = (s.cognome or "").strip()
     return f"{nome} {cognome[:1]}." if cognome else nome
+
+
+def ospite_minorenne(o: GiocatoreOspite, oggi: date) -> bool:
+    """Prudenza: chi compie 18 anni quest'anno conta ancora come minorenne (l'anno basta solo per questo)."""
+    return o.anno_nascita is not None and oggi.year - o.anno_nascita <= 18
 
 
 def nome_ospite(o: GiocatoreOspite, completo: bool) -> str:
@@ -270,8 +275,8 @@ class PickleballService:
         for gid, s in stato.items():
             if gid in ospiti:
                 self.db.add(RatingOspite(
-                    ospite_id=gid, formato=formato, rating=s["rating"], partite=s["partite"],
-                    vittorie=agg[gid]["vittorie"],
+                    ospite_id=gid, formato=formato, rating=s["rating"], rating_max=agg[gid]["max"],
+                    partite=s["partite"], vittorie=agg[gid]["vittorie"], ultima_partita=agg[gid]["ultima"],
                 ))
             else:
                 self.db.add(RatingPickleball(
@@ -286,9 +291,11 @@ class PickleballService:
         sesso: str | None = None, eta_min: int | None = None,
     ) -> list[RigaClassifica]:
         """
-        Classifica Elo dei soci (gli ospiti non compaiono). Per i soci: niente minori, niente profili
-        nascosti, niente inattivi. `completa` (dirigenza) mostra tutti, con nomi per esteso.
-        Sesso e fascia d'età sono ricavati da codice fiscale e data di nascita.
+        Classifica Elo di soci e ospiti (questi marcati «ospite»). Per i soci (e il sito): niente minori,
+        niente profili nascosti, niente inattivi; ospiti esclusi se nascosti dalla dirigenza o con anno di
+        nascita da minorenne. `completa` (dirigenza) mostra tutti, con nomi per esteso.
+        Sesso e fascia d'età: dei soci ricavati da codice fiscale e data di nascita, degli ospiti dai dati
+        inseriti (se mancano e si filtra, l'ospite non compare).
         """
         cfg = await self.config()
         q = (
@@ -304,7 +311,7 @@ class PickleballService:
             )
         oggi = date.today()
         soglia_attivita = oggi - timedelta(days=cfg["giorni_inattivita"])
-        righe = []
+        candidati: list[RigaClassifica] = []
         for r, s, prof in (await self.db.execute(q)).all():
             inattivo = r.ultima_partita is None or r.ultima_partita < soglia_attivita
             if inattivo and not completa:
@@ -316,14 +323,38 @@ class PickleballService:
             dupr = None
             if prof is not None:
                 dupr = prof.dupr_singolo if formato == "singolo" else prof.dupr_doppio
-            righe.append(RigaClassifica(
-                posizione=len(righe) + 1, socio_id=s.id, nome=f"{s.nome} {s.cognome}" if completa else nome_breve(s),
+            candidati.append(RigaClassifica(
+                posizione=0, socio_id=s.id, nome=f"{s.nome} {s.cognome}" if completa else nome_breve(s),
                 rating=float(r.rating), rating_max=float(r.rating_max), partite=r.partite, vittorie=r.vittorie,
                 provvisorio=r.partite < PARTITE_PROVVISORIE, dupr=float(dupr) if dupr is not None else None,
                 inattivo=inattivo,
             ))
-            if limite and len(righe) >= limite:
-                break
+
+        q_ospiti = (
+            select(RatingOspite, GiocatoreOspite)
+            .join(GiocatoreOspite, GiocatoreOspite.id == RatingOspite.ospite_id)
+            .where(RatingOspite.formato == formato, RatingOspite.partite > 0)
+        )
+        for r, o in (await self.db.execute(q_ospiti)).all():
+            inattivo = r.ultima_partita is None or r.ultima_partita < soglia_attivita
+            if not completa and (inattivo or o.nascosto_in_classifica or ospite_minorenne(o, oggi)):
+                continue
+            if sesso and o.sesso != sesso:
+                continue
+            if eta_min and (o.anno_nascita is None or oggi.year - o.anno_nascita < eta_min):
+                continue
+            candidati.append(RigaClassifica(
+                posizione=0, socio_id=None, ospite=True,
+                nome=nome_ospite(o, True) if completa else nome_breve(o),
+                rating=float(r.rating), rating_max=float(r.rating_max if r.rating_max is not None else r.rating),
+                partite=r.partite, vittorie=r.vittorie, provvisorio=r.partite < PARTITE_PROVVISORIE,
+                inattivo=inattivo,
+            ))
+
+        candidati.sort(key=lambda c: c.rating, reverse=True)
+        righe = candidati[:limite] if limite else candidati
+        for i, c in enumerate(righe, start=1):
+            c.posizione = i
         return righe
 
     # ─── socio ──────────────────────────────────────────────────────────────

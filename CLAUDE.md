@@ -550,9 +550,9 @@ scope community social, moneta della community, trasferimenti fra soci e preliev
 - Classifica dei soci (autenticati): nomi abbreviati "Mario R.", **esclusi i minori** e chi ha tolto
   `visibile_in_classifica`. La dirigenza vede la classifica completa con i nomi per esteso.
 - **Classifica pubblica** (`GET /pickleball/classifica-pubblica?formato=&limit=`, senza accesso; pagina
-  `/classifica-pickleball` nel menu del sito al posto di "Corsi", top 5 in home): stesse esclusioni della classifica
-  dei soci (minori, profili nascosti, inattivi, ospiti), solo posizione, nome abbreviato, punteggio, partite,
-  vittorie e "provvisorio" — niente id, DUPR, filtri per sesso/età.
+  `/classifica-pickleball` nel menu del sito al posto di "Corsi", top 5 in home): stessa classifica dei soci, solo
+  posizione, nome abbreviato, flag ospite, punteggio, partite, vittorie e "provvisorio" — niente id, DUPR, filtri
+  per sesso/età.
 - Profilo atleta: obiettivi (punteggio singolo/doppio, partite al mese) e **DUPR dichiarato** dal socio
   (solo mostrato accanto all'Elo, mai calcolato). Dashboard socio `/dashboard/pickleball`, dirigenza
   `/dirigenza/pickleball`.
@@ -572,8 +572,10 @@ scope community social, moneta della community, trasferimenti fra soci e preliev
   punti piazzamento (100/70/45/25/10) × livello (1/1,5/2), migliori 6 risultati della stagione, solo tornei
   `concluso`. Tutti i parametri in `config_pickleball` (riga unica, dirigenza; salvare ricalcola l'Elo).
 - **Ospiti** (`giocatori_ospiti`): non soci incontrati nei tornei, dati minimi (nome, club; email solo se il
-  giocatore acconsente). Hanno un Elo di calcolo (`rating_ospiti_pickleball`), non compaiono in nessuna
-  classifica dei soci (la dirigenza li vede). Invito alla community via email (Resend); quando si iscrivono la
+  giocatore acconsente). Hanno un Elo (`rating_ospiti_pickleball`) e **compaiono in classifica** (soci e sito,
+  decisione di Dicembre 2026) col nome abbreviato e l'etichetta «ospite»; esclusi gli inattivi, chi la dirigenza
+  nasconde (`nascosto_in_classifica`, per chi chiede di non comparire) e, per prudenza, chi ha un anno di nascita
+  da minorenne (anche chi compie 18 anni nell'anno). Con i filtri sesso/età compaiono solo se il dato c'è. Invito alla community via email (Resend); quando si iscrivono la
   dirigenza li **collega** al socio: partite e piazzamenti passano al socio e l'ospite viene eliminato.
   Una partita ha come giocatori soci **o** ospiti (`partite_pickleball_giocatori.socio_id`/`ospite_id`).
 - Sesso e fascia d'età per i filtri della classifica sono **ricavati** da codice fiscale (giorno +40, omocodia)

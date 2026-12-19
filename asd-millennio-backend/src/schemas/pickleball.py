@@ -92,7 +92,8 @@ class PartitaResponse(BaseModel):
 
 class RigaClassifica(BaseModel):
     posizione: int
-    socio_id: UUID
+    socio_id: UUID | None  # None per gli ospiti
+    ospite: bool = False
     nome: str
     rating: float
     rating_max: float
@@ -108,6 +109,7 @@ class RigaClassificaPubblica(BaseModel):
 
     posizione: int
     nome: str
+    ospite: bool
     rating: float
     partite: int
     vittorie: int
@@ -279,6 +281,7 @@ class OspiteUpdate(BaseModel):
     email: EmailStr | None = None
     sesso: Literal["M", "F"] | None = None
     anno_nascita: int | None = Field(None, ge=1920, le=2025)
+    nascosto_in_classifica: bool | None = None
 
 
 class OspiteResponse(BaseModel):
@@ -290,6 +293,7 @@ class OspiteResponse(BaseModel):
     sesso: str | None
     anno_nascita: int | None
     invitato_at: datetime | None
+    nascosto_in_classifica: bool = False
     partite: int
     rating_singolo: float | None
     rating_doppio: float | None
