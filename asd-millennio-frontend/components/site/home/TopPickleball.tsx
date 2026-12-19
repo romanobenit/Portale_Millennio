@@ -41,7 +41,10 @@ export function TopPickleball() {
                   >
                     {r.posizione}
                   </span>
-                  <span className="flex-1 font-medium text-slate-900">{r.nome}</span>
+                  <span className="flex-1 font-medium text-slate-900">
+                    {r.nome}
+                    {r.ospite && <span className="ml-2 text-xs font-normal text-violet-700">ospite</span>}
+                  </span>
                   <span className="font-bold tabular-nums text-brand-700">{Math.round(r.rating)}</span>
                 </li>
               ))}

@@ -35,7 +35,8 @@ export interface Partita {
 
 export interface RigaClassifica {
   posizione: number;
-  socio_id: string;
+  socio_id: string | null; // null per gli ospiti
+  ospite: boolean;
   nome: string;
   rating: number;
   rating_max: number;
@@ -304,6 +305,7 @@ export interface Ospite {
   sesso: "M" | "F" | null;
   anno_nascita: number | null;
   invitato_at: string | null;
+  nascosto_in_classifica: boolean;
   partite: number;
   rating_singolo: number | null;
   rating_doppio: number | null;
@@ -391,7 +393,7 @@ export async function fetchOspiti(): Promise<Ospite[]> {
 
 export async function aggiornaOspite(
   id: string,
-  input: Partial<Pick<Ospite, "nome" | "cognome" | "club" | "email" | "sesso" | "anno_nascita">>,
+  input: Partial<Pick<Ospite, "nome" | "cognome" | "club" | "email" | "sesso" | "anno_nascita" | "nascosto_in_classifica">>,
 ): Promise<Ospite> {
   const { data } = await apiClient.put<Ospite>(`/dirigenza/pickleball/ospiti/${id}`, input);
   return data;
@@ -453,6 +455,7 @@ export function leggiPunteggi(testo: string): number[][] | null {
 export interface RigaClassificaPubblica {
   posizione: number;
   nome: string; // abbreviato: "Mario R."
+  ospite: boolean;
   rating: number;
   partite: number;
   vittorie: number;

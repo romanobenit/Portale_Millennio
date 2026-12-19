@@ -457,7 +457,8 @@ class TorneiService:
         return [
             OspiteResponse(
                 id=o.id, nome=o.nome, cognome=o.cognome, club=o.club, email=o.email, sesso=o.sesso,
-                anno_nascita=o.anno_nascita, invitato_at=o.invitato_at, partite=partite.get(o.id, 0),
+                anno_nascita=o.anno_nascita, invitato_at=o.invitato_at,
+                nascosto_in_classifica=bool(o.nascosto_in_classifica), partite=partite.get(o.id, 0),
                 rating_singolo=rating[o.id].get("singolo"), rating_doppio=rating[o.id].get("doppio"),
             )
             for o in ospiti
@@ -478,7 +479,7 @@ class TorneiService:
     async def aggiorna_ospite(self, ospite_id: UUID, dati: OspiteUpdate) -> OspiteResponse:
         o = await self._ospite(ospite_id)
         for campo, valore in dati.model_dump(exclude_unset=True).items():
-            if valore is None and campo in ("nome", "cognome"):
+            if valore is None and campo in ("nome", "cognome", "nascosto_in_classifica"):
                 continue
             setattr(o, campo, valore)
         await self.db.flush()

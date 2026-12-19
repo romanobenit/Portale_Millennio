@@ -26,12 +26,18 @@ export function TabellaClassifica({ righe, evidenzia }: Props) {
         <tbody>
           {righe.map((r) => (
             <tr
-              key={r.socio_id}
-              className={clsx("border-b border-gray-100", r.socio_id === evidenzia && "bg-blue-50 font-semibold")}
+              key={r.posizione}
+              className={clsx("border-b border-gray-100", r.socio_id && r.socio_id === evidenzia && "bg-blue-50 font-semibold")}
             >
               <td className="py-2 pr-2 text-gray-500">{r.posizione}</td>
               <td className="py-2 pr-2">
                 {r.nome}
+                {r.ospite && !r.nome.includes("(ospite") && (
+                  <span className="ml-1.5 rounded bg-violet-50 px-1.5 py-0.5 text-[10px] font-medium text-violet-700"
+                    title="Giocatore non socio incontrato nei tornei">
+                    ospite
+                  </span>
+                )}
                 {r.inattivo && (
                   <span className="ml-1.5 rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-medium text-amber-700"
                     title="Nessuna partita negli ultimi mesi: non compare nella classifica dei soci">

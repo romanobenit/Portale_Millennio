@@ -82,6 +82,11 @@ export function ClassificaPubblica() {
                   <td className="px-4 py-3 font-semibold tabular-nums text-slate-500">{r.posizione}</td>
                   <td className="whitespace-nowrap px-4 py-3 font-medium text-slate-900">
                     {r.nome}
+                    {r.ospite && (
+                      <span className="ml-2 rounded bg-violet-50 px-1.5 py-0.5 text-xs font-normal text-violet-700" title="Giocatore non socio incontrato nei tornei">
+                        ospite
+                      </span>
+                    )}
                     {r.provvisorio && (
                       <span className="ml-2 rounded bg-slate-100 px-1.5 py-0.5 text-xs font-normal text-slate-500" title="Meno di 10 partite giocate">
                         provvisorio

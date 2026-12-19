@@ -48,8 +48,9 @@ class TorneoPickleball(Base):
 
 class GiocatoreOspite(Base):
     """
-    Giocatore non socio incontrato nei tornei: dati minimi, serve solo a calcolare l'Elo dei soci.
-    Non compare nelle classifiche. Se si iscrive, la dirigenza lo collega al socio e la riga sparisce.
+    Giocatore non socio incontrato nei tornei: dati minimi. Compare in classifica col nome abbreviato e
+    l'etichetta «ospite», salvo `nascosto_in_classifica` o anno di nascita da minorenne. Se si iscrive, la
+    dirigenza lo collega al socio e la riga sparisce.
     """
     __tablename__ = "giocatori_ospiti"
 
@@ -61,6 +62,7 @@ class GiocatoreOspite(Base):
     sesso = Column(String(1), nullable=True)         # "M" | "F"
     anno_nascita = Column(SmallInteger, nullable=True)
     invitato_at = Column(DateTime(timezone=True), nullable=True)
+    nascosto_in_classifica = Column(Boolean, nullable=False, default=False, server_default="false")
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
 
@@ -129,15 +131,17 @@ class RatingPickleball(Base):
 
 
 class RatingOspite(Base):
-    """Elo degli ospiti: serve al calcolo, non compare in classifica."""
+    """Elo degli ospiti (compaiono in classifica come «ospite»)."""
     __tablename__ = "rating_ospiti_pickleball"
     __table_args__ = (PrimaryKeyConstraint("ospite_id", "formato"),)
 
     ospite_id = Column(UUID(as_uuid=True), ForeignKey("giocatori_ospiti.id", ondelete="CASCADE"), nullable=False)
     formato = Column(FormatoPartita, nullable=False)
     rating = Column(Numeric(7, 2), nullable=False)
+    rating_max = Column(Numeric(7, 2), nullable=True)
     partite = Column(Integer, nullable=False, default=0)
     vittorie = Column(Integer, nullable=False, default=0)
+    ultima_partita = Column(Date, nullable=True)
 
 
 class PiazzamentoTorneo(Base):

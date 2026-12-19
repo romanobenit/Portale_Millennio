@@ -23,8 +23,9 @@ export default function ClassificaPickleballPage() {
         <div className="mx-auto max-w-3xl">
           <ClassificaPubblica />
           <p className="mt-6 text-sm leading-relaxed text-slate-500">
-            Compaiono i soci maggiorenni che hanno giocato negli ultimi mesi; il punteggio è «provvisorio» nelle prime
-            10 partite. Ogni socio può scegliere di non comparire dal proprio profilo atleta. Vuoi entrare in classifica?{" "}
+            Compaiono i soci maggiorenni e gli ospiti dei nostri tornei che hanno giocato negli ultimi mesi; il
+            punteggio è «provvisorio» nelle prime 10 partite. Ogni socio può scegliere di non comparire dal proprio
+            profilo atleta; un ospite può chiederlo scrivendoci. Vuoi entrare in classifica?{" "}
             <Link href={portalLinks.tesseramento} className="font-medium text-brand-700 underline hover:text-brand-800">
               Diventa socio
             </Link>{" "}

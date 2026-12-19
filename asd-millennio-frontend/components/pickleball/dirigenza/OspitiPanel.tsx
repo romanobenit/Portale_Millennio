@@ -56,6 +56,11 @@ function SchedaOspite({ o, onCambiato }: { o: Ospite; onCambiato: () => void }) 
           <p className="font-medium text-gray-900">
             {o.nome} {o.cognome}
             {o.club && <span className="font-normal text-gray-500"> · {o.club}</span>}
+            {o.nascosto_in_classifica && (
+              <span className="ml-2 rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-medium text-gray-600">
+                nascosto dalla classifica
+              </span>
+            )}
           </p>
           <p className="text-xs text-gray-500">
             {o.partite} {o.partite === 1 ? "partita" : "partite"}
@@ -80,6 +85,14 @@ function SchedaOspite({ o, onCambiato }: { o: Ospite; onCambiato: () => void }) 
           </button>
           <button type="button" disabled={busy} className={btnSecondario} onClick={() => { setCollega(!collega); setModifica(false); }}>
             Si è iscritto
+          </button>
+          <button type="button" disabled={busy} className={btnSecondario}
+            title="Per chi chiede di non comparire nella classifica (sito e area soci)"
+            onClick={() => esegui(
+              () => aggiornaOspite(o.id, { nascosto_in_classifica: !o.nascosto_in_classifica }),
+              o.nascosto_in_classifica ? "Di nuovo visibile in classifica" : "Nascosto dalla classifica",
+            )}>
+            {o.nascosto_in_classifica ? "Mostra in classifica" : "Nascondi dalla classifica"}
           </button>
           {o.partite === 0 && (
             <button type="button" disabled={busy} className="text-sm font-medium text-red-600 hover:text-red-800"
@@ -171,8 +184,9 @@ export function OspitiPanel() {
     <div className={card}>
       <h2 className="font-semibold text-gray-900">Ospiti ({ospiti.length})</h2>
       <p className="mt-1 text-xs text-gray-500">
-        Giocatori non soci incontrati nei tornei: servono a calcolare l&apos;Elo dei soci e non compaiono nelle
-        classifiche. Puoi invitarli a iscriversi alla community; quando si iscrivono, collegali al loro profilo socio.
+        Giocatori non soci incontrati nei tornei: compaiono in classifica (sito e area soci) col nome abbreviato e
+        l&apos;etichetta «ospite», tranne chi nascondi qui o ha un anno di nascita da minorenne. Puoi invitarli a
+        iscriversi alla community; quando si iscrivono, collegali al loro profilo socio.
       </p>
       {ospiti.length > 8 && (
         <input value={filtro} onChange={(e) => setFiltro(e.target.value)} placeholder="Cerca…"
