@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/attivita",
     ...discipline.map((d) => `/attivita/${d.slug}`),
     "/corsi",
+    "/classifica-pickleball",
     "/eventi",
     "/millennio-digitale",
     "/contatti",

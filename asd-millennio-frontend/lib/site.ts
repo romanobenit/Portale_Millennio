@@ -42,7 +42,7 @@ export const mainNav: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/chi-siamo", label: "Chi siamo" },
   { href: "/attivita", label: "Attività" },
-  { href: "/corsi", label: "Corsi" },
+  { href: "/classifica-pickleball", label: "Classifica pickleball" },
   { href: "/eventi", label: "Eventi" },
   { href: "/millennio-digitale", label: "Millennio Digitale" },
   { href: "/contatti", label: "Contatti" },

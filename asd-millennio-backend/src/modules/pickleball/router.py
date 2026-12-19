@@ -40,6 +40,7 @@ from schemas.pickleball import (
     ProfiloAtletaResponse,
     ProfiloAtletaUpdate,
     RigaClassifica,
+    RigaClassificaPubblica,
     TorneoCreate,
     TorneoDettaglioResponse,
     TorneoResponse,
@@ -74,6 +75,27 @@ async def classifica(
 ):
     """Classifica Elo del club (soci autenticati). Esclusi minori, inattivi e chi ha scelto di non comparire."""
     return await PickleballService(db).classifica(formato, sesso=sesso, eta_min=eta_min)
+
+
+@router.get("/classifica-pubblica", response_model=list[RigaClassificaPubblica])
+async def classifica_pubblica(
+    formato: Formato = Query("doppio"),
+    limit: int = Query(50, ge=1, le=100),
+    db: AsyncSession = Depends(get_db, scope="function"),
+):
+    """
+    Classifica per il sito pubblico (nessun accesso richiesto). Stesse esclusioni della classifica dei
+    soci (minori, profili nascosti, inattivi, ospiti) e nomi abbreviati; niente id, DUPR o filtri per
+    sesso/età.
+    """
+    righe = await PickleballService(db).classifica(formato, limite=limit)
+    return [
+        RigaClassificaPubblica(
+            posizione=r.posizione, nome=r.nome, rating=r.rating, partite=r.partite,
+            vittorie=r.vittorie, provvisorio=r.provvisorio,
+        )
+        for r in righe
+    ]
 
 
 @router.get("/circuito", response_model=CircuitoResponse)

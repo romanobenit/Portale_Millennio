@@ -293,6 +293,10 @@ function FormProfilo({ profilo, onSalvato }: { profilo: ProfiloAtleta; onSalvato
           onChange={(e) => setP({ ...p, visibile_in_classifica: e.target.checked })} />
         Mostra il mio nome nella classifica del club
       </label>
+      <p className="mt-1 text-xs text-gray-500">
+        La classifica è pubblicata anche sul sito, con nome e iniziale del cognome (es. «Mario R.»). Togliendo la
+        spunta non compari né lì né nella classifica dei soci.
+      </p>
       <button type="button" onClick={salva} disabled={salvo} className={clsx(btnPrimario, "mt-4")}>
         {salvo ? "Salvataggio…" : "Salva"}
       </button>

@@ -23,7 +23,7 @@ export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "";
  */
 const PAGINE_PUBBLICHE = [
   "/chi-siamo", "/attivita", "/corsi", "/eventi", "/millennio-digitale",
-  "/contatti", "/raccolta-fondi", "/cookie-policy",
+  "/contatti", "/raccolta-fondi", "/cookie-policy", "/classifica-pickleball",
 ];
 
 export function paginaPubblica(pathname: string | null): boolean {
