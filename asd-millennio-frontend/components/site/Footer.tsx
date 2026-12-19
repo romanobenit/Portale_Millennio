@@ -88,9 +88,20 @@ export function Footer() {
           <p>
             © {year} {siteConfig.legalName}. Tutti i diritti riservati.
           </p>
+          <p className="mt-1">
+            Sede legale: {siteConfig.legal.sedeLegale}
+            {siteConfig.legal.codiceFiscale && <> · C.F. {siteConfig.legal.codiceFiscale}</>}
+            {siteConfig.legal.partitaIva && <> · P.IVA {siteConfig.legal.partitaIva}</>}
+          </p>
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+            <Link href="/privacy" className="underline transition-colors hover:text-white">
+              Privacy
+            </Link>
             <Link href="/cookie-policy" className="underline transition-colors hover:text-white">
               Cookie policy
+            </Link>
+            <Link href="/condizioni" className="underline transition-colors hover:text-white">
+              Condizioni di vendita
             </Link>
             <PreferenzeCookieLink className="underline transition-colors hover:text-white" />
           </p>

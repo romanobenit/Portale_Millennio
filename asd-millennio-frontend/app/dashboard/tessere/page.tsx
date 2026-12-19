@@ -178,9 +178,9 @@ function TesseraCard({
           </p>
         </div>
 
-        {tessera.stato === "attiva" && (
+        {tessera.stato === "attiva" && tessera.pdf_url && (
           <a
-            href={`${process.env.NEXT_PUBLIC_API_URL}/tessere/${tessera.id}/pdf`}
+            href={tessera.pdf_url}
             target="_blank"
             rel="noreferrer"
             className="shrink-0 text-sm text-blue-600 hover:text-blue-800 font-medium"

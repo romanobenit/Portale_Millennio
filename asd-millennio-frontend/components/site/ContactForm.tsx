@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { siteConfig } from "@/lib/site";
 
@@ -140,8 +141,11 @@ export function ContactForm() {
             className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-600"
           />
           <span>
-            Acconsento al trattamento dei miei dati per essere ricontattato, secondo l&apos;informativa
-            sulla privacy.
+            Ho letto l&apos;
+            <Link href="/privacy" target="_blank" className="font-medium text-brand-700 underline">
+              informativa sulla privacy
+            </Link>{" "}
+            e acconsento al trattamento dei miei dati per essere ricontattato.
           </span>
         </label>
         {errors.privacy && (

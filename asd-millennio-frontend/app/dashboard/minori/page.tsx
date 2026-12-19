@@ -143,7 +143,7 @@ function MinoreCard({ minore }: { minore: Socio }) {
             <label className="block text-xs font-medium text-gray-600 mb-1">Documento che prova la tutela</label>
             <input type="file" accept=".pdf,image/*" onChange={(e) => setTutela(e.target.files?.[0] ?? null)} className="text-sm" />
           </div>
-          <Chk v={cons.privacy} on={(x) => setCons({ ...cons, privacy: x })} label="Informativa privacy (firma del tutore)" />
+          <Chk v={cons.privacy} on={(x) => setCons({ ...cons, privacy: x })} label={<>Ho letto l&apos;<a href="/privacy" target="_blank" rel="noopener" className="text-blue-700 underline">informativa privacy</a> e la accetto (firma del tutore)</>} />
           <Chk v={cons.trattamento_dati} on={(x) => setCons({ ...cons, trattamento_dati: x })} label="Trattamento dati del minore" />
           <Chk v={cons.foto_video} on={(x) => setCons({ ...cons, foto_video: x })} label="Autorizzazione foto/video per le attività" />
           <select value={categoria} onChange={(e) => setCategoria(e.target.value)} className="w-full sm:w-auto rounded-lg border border-gray-300 px-3 py-2 text-sm">
@@ -173,7 +173,7 @@ function I({ label, v, on, type = "text" }: { label: string; v: string; on: (x: 
   );
 }
 
-function Chk({ v, on, label }: { v: boolean; on: (x: boolean) => void; label: string }) {
+function Chk({ v, on, label }: { v: boolean; on: (x: boolean) => void; label: React.ReactNode }) {
   return (
     <label className="flex items-start gap-2 cursor-pointer">
       <input type="checkbox" checked={v} onChange={(e) => on(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-gray-300" />

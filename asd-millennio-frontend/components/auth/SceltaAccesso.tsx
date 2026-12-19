@@ -88,6 +88,13 @@ export function SceltaAccesso() {
               <p className="mt-2 text-center text-xs text-slate-500">
                 Crei l&apos;account con la tua email in un minuto, poi ti guidiamo passo passo nel tesseramento.
               </p>
+              <p className="mt-2 text-center text-xs text-slate-500">
+                Registrandoti dichiari di aver letto l&apos;
+                <Link href="/privacy" target="_blank" className="underline hover:text-slate-800">
+                  informativa sulla privacy
+                </Link>
+                .
+              </p>
             </div>
           </div>
 
