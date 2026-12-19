@@ -49,7 +49,10 @@ export function inizialiMaiuscole(testo: string): string {
 /** Solo i campi cambiati, così il server tocca solo quelli. */
 function modifiche(d: SocioAnagraficaDettaglio, f: Form): ModificaAnagrafica {
   const prima = formDa(d);
-  const cambiato = (k: keyof Form) => f[k].trim() !== prima[k].trim();
+  // Confronto col valore salvato così com'è: anche togliere solo spazi in più è una modifica
+  // (nomi: spazi doppi e ai lati, come li ripulisce il server).
+  const pulito = (k: keyof Form) => (k === "nome" || k === "cognome" ? f[k].trim().replace(/\s+/g, " ") : f[k].trim());
+  const cambiato = (k: keyof Form) => pulito(k) !== prima[k];
   const m: ModificaAnagrafica = {};
   if (cambiato("nome")) m.nome = f.nome;
   if (cambiato("cognome")) m.cognome = f.cognome;
