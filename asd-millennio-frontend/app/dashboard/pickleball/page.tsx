@@ -34,6 +34,13 @@ const btnSecondario =
 const card = "rounded-xl border border-gray-200 bg-white p-4 sm:p-5";
 const input = "mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm";
 
+/**
+ * Registrazione delle partite da parte dei soci: nascosta nell'interfaccia per decisione della
+ * dirigenza (i risultati li inserisce la dirigenza). Il backend resta invariato: per riattivarla
+ * basta rimettere true.
+ */
+const REGISTRAZIONE_PARTITE_SOCI = false;
+
 const oggiIso = () => new Date().toLocaleDateString("sv-SE"); // YYYY-MM-DD nel fuso locale
 
 function SchedaFormato({ titolo, s }: { titolo: string; s: StatisticheFormato }) {
@@ -398,7 +405,7 @@ export default function PickleballPage() {
         </div>
       </div>
 
-      <FormPartita onFatto={carica} />
+      {REGISTRAZIONE_PARTITE_SOCI && <FormPartita onFatto={carica} />}
 
       {mio.in_attesa_altri.length > 0 && (
         <div className={card}>
