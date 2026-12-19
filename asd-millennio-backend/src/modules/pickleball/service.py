@@ -45,7 +45,9 @@ FORMATI = ("singolo", "doppio")
 
 
 def nome_breve(s: Socio) -> str:
-    return f"{s.nome} {s.cognome[:1]}." if s.cognome else s.nome
+    nome = " ".join((s.nome or "").split())
+    cognome = (s.cognome or "").strip()
+    return f"{nome} {cognome[:1]}." if cognome else nome
 
 
 def nome_ospite(o: GiocatoreOspite, completo: bool) -> str:
