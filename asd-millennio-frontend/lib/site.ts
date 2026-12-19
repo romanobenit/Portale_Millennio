@@ -50,9 +50,10 @@ export const mainNav: NavItem[] = [
 
 /** Link verso le aree del portale (riservate / funzionali, già esistenti). */
 export const portalLinks = {
-  areaSoci: "/dashboard",
-  tesseramento: "/dashboard",
-  prenotaCampo: "/dashboard/prenotazioni",
+  // Pre-schermata «Accedi / Registrati»; dopo l'accesso si torna alla pagina indicata in `next`.
+  areaSoci: "/accesso",
+  tesseramento: "/accesso",
+  prenotaCampo: "/accesso?next=/dashboard/prenotazioni",
   // Temporaneamente puntato alla pagina "in costruzione": la raccolta fondi
   // (/dashboard/nft) non è ancora annunciata pubblicamente. Ripristinare a
   // "/dashboard/nft" quando la raccolta fondi viene lanciata.
