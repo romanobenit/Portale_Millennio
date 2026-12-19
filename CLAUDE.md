@@ -257,6 +257,12 @@ updated_at                    TIMESTAMPTZ DEFAULT now()
   per categoria (sport/sostenitore) e adulto/minore. Documenti sensibili **cifrati AES-256** su volume privato
   (`documenti_data`), scaricabili solo da proprietario/tutore/staff. **Minori**: aggiunti dal tutore
   (`POST /soci/me/minori`), senza login proprio (email sintetica), gestiti dal tutore. CF validato col checksum.
+- **Registrazione account** (Keycloak, configurata da `deploy/keycloak/registrazione.sh`, idempotente, con backup
+  completo di Postgres prima di ogni modifica): l'**email è lo username** (`registrationEmailAsUsername`; gli account
+  creati prima restano col loro username e accedono anche con l'email); campi facoltativi **telefono** e **sport
+  d'interesse** (attributi `telefono`, `sport_interesse` del profilo utente, nel token via mapper del client
+  `millennio-frontend`), usati solo per precompilare il wizard di tesseramento. Il backend lega i soci al `sub`
+  di Keycloak, mai allo username. Pre-schermata «Accedi / Registrati» su `/accesso`.
 - **Certificato medico** (`certificato_medico_tipo`/`certificato_medico_scadenza` su `Tessera`): tracciamento
   **informativo, non bloccante** — non impedisce l'attivazione della tessera, serve solo a distinguere in
   dashboard dirigenza chi non ha caricato nulla, chi ha il **non agonistico** e chi l'**agonistico**.
