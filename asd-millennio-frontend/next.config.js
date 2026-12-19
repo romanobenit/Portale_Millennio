@@ -45,11 +45,12 @@ const nextConfig = {
               // Keycloak per l'auth SSO
               // NOTA: la URL dell'API deve terminare con "/" per CSP prefix-match (W3C spec).
               // Senza trailing slash, CSP fa exact-match e blocca tutti i sottopath.
-              `connect-src 'self' ${process.env.NEXT_PUBLIC_KEYCLOAK_URL || ""} ${(process.env.NEXT_PUBLIC_API_URL || "").replace(/\/?$/, "/")}`,
+              // Google Analytics 4: solo dopo il consenso del visitatore (banner cookie)
+              `connect-src 'self' ${process.env.NEXT_PUBLIC_KEYCLOAK_URL || ""} ${(process.env.NEXT_PUBLIC_API_URL || "").replace(/\/?$/, "/")} https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com`,
               // API: locandine degli eventi (stessa origine in produzione, porta diversa in locale)
-              `img-src 'self' data: https://gateway.pinata.cloud https://ipfs.io ${(process.env.NEXT_PUBLIC_API_URL || "").replace(/\/?$/, "/")}`,
-              // Stripe JS
-              "script-src 'self' 'unsafe-inline' https://js.stripe.com",
+              `img-src 'self' data: https://gateway.pinata.cloud https://ipfs.io ${(process.env.NEXT_PUBLIC_API_URL || "").replace(/\/?$/, "/")} https://*.google-analytics.com https://www.googletagmanager.com`,
+              // Stripe JS; Google Analytics 4 (gtag.js) solo dopo il consenso
+              "script-src 'self' 'unsafe-inline' https://js.stripe.com https://www.googletagmanager.com",
               // facebook.com: Page Plugin (feed social), caricato solo dopo consenso utente
               "frame-src https://js.stripe.com https://www.facebook.com",
               "style-src 'self' 'unsafe-inline'",

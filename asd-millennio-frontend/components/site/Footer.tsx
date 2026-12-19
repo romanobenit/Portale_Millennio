@@ -3,6 +3,7 @@ import { siteConfig, mainNav, portalLinks } from "@/lib/site";
 import { Container } from "./Container";
 import { Logo } from "./Logo";
 import { SocialIcons } from "./SocialIcons";
+import { PreferenzeCookieLink } from "./CookieBanner";
 
 /** Footer pubblico moderno: brand, navigazione, contatti, social, note legali. */
 export function Footer() {
@@ -86,6 +87,12 @@ export function Footer() {
         <div className="mt-12 border-t border-white/10 pt-8 text-xs leading-relaxed text-slate-500">
           <p>
             © {year} {siteConfig.legalName}. Tutti i diritti riservati.
+          </p>
+          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+            <Link href="/cookie-policy" className="underline transition-colors hover:text-white">
+              Cookie policy
+            </Link>
+            <PreferenzeCookieLink className="underline transition-colors hover:text-white" />
           </p>
           <p className="mt-2">
             I token NFT eventualmente proposti nella raccolta fondi non sono strumenti finanziari

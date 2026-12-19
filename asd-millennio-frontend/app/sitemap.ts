@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/eventi",
     "/millennio-digitale",
     "/contatti",
+    "/cookie-policy",
   ]; // aggiornato a ogni nuova pagina pubblica
   const now = new Date();
 

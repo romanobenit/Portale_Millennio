@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
+import { CookieBanner } from "@/components/site/CookieBanner";
 
 /**
  * Layout del sito pubblico (marketing): header + contenuto + footer condivisi.
@@ -14,6 +15,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
+      <CookieBanner />
     </div>
   );
 }
