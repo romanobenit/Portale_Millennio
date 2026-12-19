@@ -129,6 +129,8 @@ function FormNuovoVoucher({ tornei, onCreato }: { tornei: Torneo[]; onCreato: ()
   const [scadenza, setScadenza] = useState("");
   const [home, setHome] = useState(true);
   const [file, setFile] = useState<File | null>(null);
+  // Cambia a ogni voucher creato: rimonta il campo file, che altrimenti mostrerebbe ancora il file precedente.
+  const [chiaveFile, setChiaveFile] = useState(0);
   const [invio, setInvio] = useState(false);
 
   const valido = titolo.trim().length >= 2 && premio.trim().length >= 2 && dest !== null && scadenza !== "";
@@ -158,6 +160,7 @@ function FormNuovoVoucher({ tornei, onCreato }: { tornei: Torneo[]; onCreato: ()
       toast.success("Voucher assegnato");
       setDest(null);
       setFile(null);
+      setChiaveFile((k) => k + 1);
       onCreato();
     } catch (e) {
       errore(e);
@@ -198,7 +201,7 @@ function FormNuovoVoucher({ tornei, onCreato }: { tornei: Torneo[]; onCreato: ()
           </label>
           <label className="block text-xs font-medium text-gray-600">
             Grafica (facoltativa, JPG/PNG/WebP fino a 8 MB)
-            <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+            <input key={chiaveFile} type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => setFile(e.target.files?.[0] ?? null)}
               className="mt-1 block w-full text-sm" />
           </label>
           <label className="flex items-center gap-2 text-sm text-gray-700">
