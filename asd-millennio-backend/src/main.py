@@ -85,6 +85,8 @@ from modules.eventi.router import router as eventi_router
 from modules.pickleball.router import dirigenza_router as dirigenza_pickleball_router
 from modules.pickleball.router import router as pickleball_router
 from modules.tracker.router import router as tracker_router
+from modules.voucher.router import dirigenza_router as dirigenza_voucher_router
+from modules.voucher.router import router as voucher_router
 from modules.webhooks.stripe_handler import router as webhook_router
 
 PREFIX = "/api/v1"
@@ -103,6 +105,8 @@ app.include_router(dirigenza_pickleball_router, prefix=PREFIX)
 app.include_router(credito_router, prefix=PREFIX)
 app.include_router(dirigenza_credito_router, prefix=PREFIX)
 app.include_router(tracker_router, prefix=PREFIX)
+app.include_router(voucher_router, prefix=PREFIX)
+app.include_router(dirigenza_voucher_router, prefix=PREFIX)
 app.include_router(webhook_router, prefix=PREFIX)
 
 

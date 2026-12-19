@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/site";
 import { Hero } from "@/components/site/home/Hero";
 import { ProssimiEventi } from "@/components/site/home/ProssimiEventi";
 import { TopPickleball } from "@/components/site/home/TopPickleball";
+import { PremiatiTorneo } from "@/components/site/home/PremiatiTorneo";
 import { ChiSiamo } from "@/components/site/home/ChiSiamo";
 import { Attivita } from "@/components/site/home/Attivita";
 import { PercheSceglierci } from "@/components/site/home/PercheSceglierci";
@@ -21,6 +22,7 @@ export default function HomePage() {
     <>
       <Hero />
       <ProssimiEventi />
+      <PremiatiTorneo />
       <TopPickleball />
       <ChiSiamo />
       <Attivita />
