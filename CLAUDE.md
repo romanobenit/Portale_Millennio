@@ -600,7 +600,7 @@ scope community social, moneta della community, trasferimenti fra soci e preliev
 **socio o a un ospite** (uno solo dei due, vincolo in DB), carica la grafica (ricompressa come le locandine) e li segna
 **usati** (ingresso/lezione), con ripristino e annullo; «scaduto» si ricava dalla data. Il socio li vede in
 `/dashboard/voucher`. Quando un ospite viene collegato al socio i suoi voucher passano al socio; un ospite con voucher non
-si può eliminare. In home (`GET /voucher/home`, sezione «I premiati del torneo») finché validi e con `visibile_in_home`:
+si può eliminare. In home (`GET /voucher/home`, sezione «I premiati del torneo») solo i premiati dell'**ultimo torneo** (data del torneo più recente fra i voucher validi con `visibile_in_home`; un voucher senza torneo conta come gruppo a sé, datato all'assegnazione):
 grafica + nome abbreviato, mai minori, ospiti nascosti dalla classifica o soci cancellati (la procedura GDPR toglie grafica
 e visibilità). Non è credito interno: niente valore in euro, niente trasferimenti.
 

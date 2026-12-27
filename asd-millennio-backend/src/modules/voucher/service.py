@@ -43,6 +43,27 @@ def immagine_url(v: Voucher) -> str | None:
     return f"{PREFISSO_IMMAGINE}/{v.id}/immagine?v={int(v.immagine_at.timestamp())}"
 
 
+def solo_ultimo_torneo(vs: list, date_tornei: dict) -> list:
+    """
+    La home mostra solo i premiati dell'ultimo torneo: tiene i voucher del torneo con la data più recente.
+    Un voucher senza torneo conta come un gruppo a sé, datato al giorno in cui è stato assegnato.
+    A parità di data vince il gruppo assegnato per ultimo.
+    """
+    gruppi: dict = {}
+    for v in vs:
+        chiave = v.torneo_id if v.torneo_id in date_tornei else ("singolo", v.id)
+        gruppi.setdefault(chiave, []).append(v)
+    if not gruppi:
+        return []
+
+    def riferimento(chiave):
+        assegnato = max(v.created_at for v in gruppi[chiave])
+        giorno = date_tornei[chiave] if chiave in date_tornei else assegnato.date()
+        return giorno, assegnato
+
+    return gruppi[max(gruppi, key=riferimento)]
+
+
 class VoucherService:
     def __init__(self, db: AsyncSession):
         self.db = db
@@ -207,7 +228,10 @@ class VoucherService:
         ]
 
     async def home(self) -> list[VoucherPubblicoResponse]:
-        """Voucher ancora validi e visibili in home; mai i minori né i soci che hanno chiesto la cancellazione."""
+        """
+        Voucher ancora validi e visibili in home, solo dell'ultimo torneo; mai i minori né i soci che hanno
+        chiesto la cancellazione.
+        """
         giorno = oggi()
         vs = list((await self.db.execute(
             select(Voucher).where(
@@ -215,18 +239,24 @@ class VoucherService:
             ).order_by(Voucher.created_at)
         )).scalars())
         soci, ospiti, tornei = await self._contesto(vs)
-        out = []
+        mostrabili = []
         for v in vs:
             if v.socio_id:
                 s = soci.get(v.socio_id)
                 if not s or s.is_minor or s.nome == "RIMOSSO":
                     continue
-                nome = nome_breve(s)
             else:
                 o = ospiti.get(v.ospite_id)
                 if not o or ospite_minorenne(o, giorno) or o.nascosto_in_classifica:
                     continue
-                nome = nome_breve(o)
+            mostrabili.append(v)
+        tornei_ids = {v.torneo_id for v in mostrabili if v.torneo_id}
+        date_tornei = {t.id: t.data for t in (await self.db.execute(
+            select(TorneoPickleball).where(TorneoPickleball.id.in_(tornei_ids))
+        )).scalars()} if tornei_ids else {}
+        out = []
+        for v in solo_ultimo_torneo(mostrabili, date_tornei):
+            nome = nome_breve(soci[v.socio_id] if v.socio_id else ospiti[v.ospite_id])
             out.append(VoucherPubblicoResponse(
                 id=v.id, titolo=v.titolo, premio=v.premio, nome=nome, torneo_nome=tornei.get(v.torneo_id),
                 valido_fino_a=v.valido_fino_a, immagine_url=immagine_url(v),
