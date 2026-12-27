@@ -4,12 +4,13 @@ CLAUDE.md §M01: QR punta a GET /api/v1/tessere/{id}/verifica (endpoint pubblico
 """
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import Response
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.database import get_db
+from core.link_firmati import verifica as verifica_link
 from core.rate_limit import limiter
 from models.tessera import Tessera
 from models.socio import Socio
@@ -39,12 +40,19 @@ async def verifica_tessera_pubblica(
 async def download_tessera_pdf(
     request: Request,
     tessera_id: UUID,
+    exp: int | None = Query(None),
+    sig: str | None = Query(None, max_length=128),
     db: AsyncSession = Depends(get_db, scope="function"),
 ):
     """
     Genera e restituisce il PDF della tessera con QR code.
-    L'UUID non è indovinabile — nessuna autenticazione richiesta per il download diretto.
+    Contiene nome e cognome: serve il link firmato a scadenza che l'area soci fornisce in `pdf_url`.
     """
+    if not verifica_link("tessera-pdf", str(tessera_id), exp, sig):
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN,
+            detail="Link scaduto o non valido: scarica di nuovo la tessera dall'area soci.",
+        )
     tessera_result = await db.execute(select(Tessera).where(Tessera.id == tessera_id))
     tessera = tessera_result.scalar_one_or_none()
     if not tessera:

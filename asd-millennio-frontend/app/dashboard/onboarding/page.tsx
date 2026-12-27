@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getKeycloak } from "@/lib/auth/keycloak";
 import { fetchMe, fetchTessereSocio } from "@/lib/api/soci";
@@ -242,7 +243,7 @@ export default function OnboardingPage() {
         {step === 2 && (
           <div className="space-y-3">
             <Consenso checked={consensi.privacy} onChange={(v) => setConsensi((c) => ({ ...c, privacy: v }))}
-              label="Ho letto e accetto l'informativa privacy (GDPR)." />
+              label={<>Ho letto l&apos;<Link href="/privacy" target="_blank" className="text-blue-700 underline">informativa privacy</Link> (GDPR) e la accetto.</>} />
             <Consenso checked={consensi.trattamento_dati} onChange={(v) => setConsensi((c) => ({ ...c, trattamento_dati: v }))}
               label="Acconsento al trattamento dei miei dati personali per il tesseramento." />
             <button onClick={submitConsensi} disabled={busy} className={btn}>Continua</button>
@@ -302,7 +303,7 @@ function Field({ label, value, onChange, type = "text" }: { label: string; value
   );
 }
 
-function Consenso({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
+function Consenso({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: React.ReactNode }) {
   return (
     <label className="flex items-start gap-3 cursor-pointer">
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-gray-300" />

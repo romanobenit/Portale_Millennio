@@ -298,7 +298,11 @@ updated_at                    TIMESTAMPTZ DEFAULT now()
 - Solo soci con tessera `attiva` possono acquistare NFT Palasirio
 - Tessera digitale PDF (PRD §RF-M01-002): generata automaticamente all'emissione,
   deve contenere un QR code che punta a `GET /api/v1/tessere/{id}/verifica` (endpoint pubblico).
-  Il PDF viene salvato su storage e il link aggiornato in `pdf_url`.
+  Il PDF viene salvato su storage e il link aggiornato in `pdf_url`. Il PDF contiene nome e cognome: si scarica
+  solo con un **link firmato a scadenza** (HMAC, 24 h, `core/link_firmati.py`), che l'API restituisce in `pdf_url`.
+- Pagine legali pubbliche: `/privacy` (informativa artt. 13–14 GDPR), `/cookie-policy`, `/condizioni` (condizioni di
+  vendita). I dati del titolare stanno in `siteConfig.legal` (`lib/site.ts`); i campi a `null` non vengono mostrati.
+  Se si aggiunge un trattamento nuovo (dati, finalità, fornitore), va aggiornata anche l'informativa.
 - Importazione massiva da CSV/Excel per migrazione dati iniziali:
   endpoint `POST /api/v1/soci/import` (solo anagrafiche, nessuna tessera, nessuna UI). Per tesserare più
   persone insieme si usa l'**importazione tesserati da file** (vedi Tesseramento in sede, sezione Eventi campi).

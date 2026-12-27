@@ -176,7 +176,12 @@ export function ConsensiSection({ socioId, isMinore, tutoreId }: ConsensiSection
                     <span className="ml-2 text-xs font-semibold text-red-700">OBBLIGATORIO</span>
                   )}
                 </p>
-                <p className="text-xs text-gray-600 mt-1 mb-3">{TESTO_CONSENSO[tipo]}</p>
+                <p className="text-xs text-gray-600 mt-1 mb-3">
+                  {TESTO_CONSENSO[tipo]}{" "}
+                  <a href="/privacy" target="_blank" rel="noopener" className="text-blue-700 underline">
+                    Leggi l&apos;informativa
+                  </a>
+                </p>
                 <Button
                   size="sm"
                   onClick={() => handleFirma(tipo)}

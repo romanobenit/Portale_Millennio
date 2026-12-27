@@ -29,6 +29,20 @@ export const siteConfig = {
     mapsQuery: "Viale dei Fiori 3, 80040 Cercola NA",
   },
 
+  /**
+   * Dati del titolare per footer, privacy e condizioni. I campi a null non vengono mostrati:
+   * vanno completati con i dati ufficiali dell'associazione (codice fiscale, P.IVA se presente, DPO se nominato).
+   */
+  legal: {
+    codiceFiscale: null as string | null,
+    partitaIva: null as string | null,
+    sedeLegale: "Viale dei Fiori 3, 80040 Cercola (NA)" as string,
+    emailPrivacy: "millennioasd@gmail.com" as string,
+    dpo: null as string | null,
+    privacyAggiornata: "19 dicembre 2026",
+    condizioniAggiornate: "19 dicembre 2026",
+  },
+
   /** Social ufficiali (verificati). */
   social: {
     facebook: "https://www.facebook.com/Millennioasd",

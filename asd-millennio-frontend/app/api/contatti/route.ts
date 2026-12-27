@@ -45,7 +45,8 @@ export async function POST(req: Request) {
 
   // Degradazione controllata: senza chiave non possiamo inviare.
   if (!apiKey || !to) {
-    console.warn("[contatti] RESEND non configurato — messaggio non inviato:", { nome, email });
+    // Mai dati personali nei log (nome, email, telefono, messaggio).
+    console.warn("[contatti] RESEND non configurato — messaggio non inviato");
     return NextResponse.json({ ok: false, delivered: false }, { status: 200 });
   }
 

@@ -101,7 +101,7 @@ Il realm era andato perso col DB → ricreato via API. **È stato esportato** in
 - **Registrazione self-service ATTIVA** + `socio` come **ruolo di default** (per sbloccare in dev — da disattivare per prod).
 - **Fix issuer port-less**: nel `docker-compose.override.yml`, keycloak ha `KC_HOSTNAME_PORT: "8080"` + `KC_PROXY: none` (senza, il login POSTa su porta 80 → `ERR_CONNECTION_REFUSED`). Il backend **non** valida l'`iss` (solo firma via JWKS interno + audience), quindi lo split-hostname browser(`localhost:8080`)/backend(`keycloak:8080`) non dà problemi.
 - **DB keycloak**: se manca (`FATAL: database "keycloak" does not exist`) → `docker exec ... psql -U postgres -c "CREATE DATABASE keycloak;"` + restart.
-- **Utente di test**: `benito` (email `romanobenit@gmail.com`), ruoli **`dirigenza` + `socio`**. È collegato al socio DB **"Benito Romano"** (id `1c1c4d76-4c5a-41cc-9f99-4a69fa040bd3`, ex "Mario Rossi" seed) con **tessera volley attiva**. NB: i ruoli sono nel JWT → dopo un cambio ruolo serve **ri-login**.
+- **Utente di test**: `benito` (email nel gestore password del team), ruoli **`dirigenza` + `socio`**. È collegato al socio DB **"Benito Romano"** (id `1c1c4d76-4c5a-41cc-9f99-4a69fa040bd3`, ex "Mario Rossi" seed) con **tessera volley attiva**. NB: i ruoli sono nel JWT → dopo un cambio ruolo serve **ri-login**.
 
 # TOKEN / AUTH (fix di questa sessione)
 
@@ -215,7 +215,7 @@ Oltre a quelle P0–P3 precedenti (anti double-sell 2 livelli, coda mint conc.1,
 
 1. **Pushare `feat/tessera-cr80-e-gdpr-hardening` e aprire la PR** verso `main` (4 commit: gitignore documenti, hardening GDPR/authz, tessera CR80+logo, infra tunnel demo). Non ancora pushato.
 2. **Sbloccare il mint di `romanoing`**: il **minter `0x0b1374F8519a4Aa837B5100cF8cB520656b087a4`** (Amoy) è a corto di gas (~0.11 POL, serve ~0.13). **Rifornire dal faucet** (≥1 POL), poi ri-dispatch: `docker compose exec backend python -c "from tasks.mint import esegui_mint_task; esegui_mint_task.delay('98475cce-7f2f-4045-b118-49b1de6f0f4c')"` (idempotente + orphan-safe). Considerare retry backoff + alert saldo minter basso.
-3. **`/tessere/{id}/pdf` pubblico espone ancora PII** (nome+cognome senza auth): serve un **token firmato a scadenza** nel link (tocca FE+BE). `/verifica` è già mitigato (iniziali).
+3. ~~`/tessere/{id}/pdf` pubblico espone PII~~ — **risolto (Dicembre 2026)**: il PDF si scarica solo con link firmato HMAC a scadenza 24 h (`core/link_firmati.py`, `pdf_url` firmato in `TesseraResponse`). `/verifica` è già mitigato (iniziali).
 4. **Ruotare** la chiave minter Amoy (esposta in dev) prima del mainnet.
 5. **Resend in prod**: verificare il dominio `millennioasd.com` per inviare ai soci reali (ora solo verso l'email del titolare via sandbox).
 6. **DPIA** (M01 tratta documenti d'identità) + audit contratto pre-mainnet.

@@ -1,7 +1,10 @@
 from datetime import date, datetime
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, field_serializer
+
+from core.config import get_settings
+from core.link_firmati import parametri_firmati
 
 SPORT_PREFISSI = {
     "volley": "VOL",
@@ -34,6 +37,12 @@ class TesseraResponse(BaseModel):
     updated_at: datetime
 
     model_config = {"from_attributes": True}
+
+    @field_serializer("pdf_url")
+    def _pdf_firmato(self, _valore: str | None) -> str:
+        """Il PDF contiene nome e cognome: si scarica solo con un link firmato a scadenza (24 h)."""
+        base = f"{get_settings().app_url}/api/v1/tessere/{self.id}/pdf"
+        return f"{base}?{parametri_firmati('tessera-pdf', str(self.id))}"
 
 
 class TesseraVerificaResponse(BaseModel):
