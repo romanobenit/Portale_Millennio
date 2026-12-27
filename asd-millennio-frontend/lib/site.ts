@@ -34,7 +34,7 @@ export const siteConfig = {
    * vanno completati con i dati ufficiali dell'associazione (codice fiscale, P.IVA se presente, DPO se nominato).
    */
   legal: {
-    codiceFiscale: null as string | null,
+    codiceFiscale: "95116100637" as string | null,
     partitaIva: null as string | null,
     sedeLegale: "Viale dei Fiori 3, 80040 Cercola (NA)" as string,
     emailPrivacy: "millennioasd@gmail.com" as string,
