@@ -14,8 +14,9 @@ const NAV_LINKS: { href: string; label: string; highlight?: boolean; sezione?: s
   { href: "/dashboard/miei-nft", label: "Il mio sostegno" },
   { href: "/dashboard/tessere", label: "Le mie tessere" },
   { href: "/dashboard/minori", label: "I miei minori" },
-  // Pickleball comprende anche «Unisciti ad una partita» (/dashboard/prenotazioni), vedi SchedePickleball
-  { href: "/dashboard/pickleball", label: "Pickleball", sezione: ["/dashboard/prenotazioni"] },
+  // Pickleball si apre su «Unisciti ad una partita» (/dashboard/prenotazioni); l'altra scheda è
+  // «Classifica e partite» (/dashboard/pickleball), vedi SchedePickleball
+  { href: "/dashboard/prenotazioni", label: "Pickleball", sezione: ["/dashboard/pickleball"] },
   { href: "/dashboard/voucher", label: "I miei voucher" },
   { href: "/dashboard/credito", label: "Il mio credito" },
 ];
