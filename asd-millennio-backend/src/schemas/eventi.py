@@ -18,6 +18,20 @@ def _valida_sport(v: list[str]) -> list[str]:
     return pulito
 
 
+DESCRIZIONE_MAX = 2000
+
+
+def _pulisci_descrizione(v: str | None) -> str | None:
+    """Testo semplice: spazi in fondo alle righe e righe vuote in eccesso tolti; vuoto = nessuna descrizione."""
+    if v is None:
+        return None
+    righe = [r.rstrip() for r in v.replace("\r\n", "\n").replace("\r", "\n").split("\n")]
+    testo = "\n".join(righe).strip()
+    while "\n\n\n" in testo:
+        testo = testo.replace("\n\n\n", "\n\n")
+    return testo or None
+
+
 # ─── Dirigenza: input ───────────────────────────────────────────────────────
 
 class EventoCreate(BaseModel):
@@ -29,8 +43,10 @@ class EventoCreate(BaseModel):
     prezzo_eur: Decimal = Field(..., ge=0, max_digits=8, decimal_places=2)
     posti_max: int = Field(..., ge=1, le=500)
     note: str | None = None
+    descrizione: str | None = Field(None, max_length=DESCRIZIONE_MAX)
 
     valida_sport = field_validator("sport")(_valida_sport)
+    pulisci_descrizione = field_validator("descrizione")(_pulisci_descrizione)
 
     @model_validator(mode="after")
     def orario_valido(self):
@@ -48,6 +64,9 @@ class EventoUpdate(BaseModel):
     prezzo_eur: Decimal | None = Field(None, ge=0, max_digits=8, decimal_places=2)
     posti_max: int | None = Field(None, ge=1, le=500)
     note: str | None = None
+    descrizione: str | None = Field(None, max_length=DESCRIZIONE_MAX)
+
+    pulisci_descrizione = field_validator("descrizione")(_pulisci_descrizione)
 
     @field_validator("sport")
     @classmethod
@@ -86,6 +105,7 @@ class AnnullaPrenotazioneRequest(BaseModel):
 class EventoPubblicoResponse(BaseModel):
     id: UUID
     titolo: str | None
+    descrizione: str | None = None
     sport: list[str]
     data: date
     ora_inizio: time

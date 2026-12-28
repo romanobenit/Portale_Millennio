@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Section, SectionHeading } from "@/components/site/Section";
 import { ContatorePresenze } from "@/components/eventi/ContatorePresenze";
+import { DescrizioneEvento } from "@/components/eventi/DescrizioneEvento";
 import { Locandina } from "@/components/eventi/Locandina";
 import { portalLinks } from "@/lib/site";
 import {
@@ -75,6 +76,12 @@ export function ProssimiEventi() {
                   {formattaOra(primo.ora_inizio)}–{formattaOra(primo.ora_fine)} · {etichettaSport(primo.sport)}
                 </p>
                 {primo.titolo && <p className="mt-1 text-white/90">{primo.titolo}</p>}
+                <DescrizioneEvento
+                  testo={primo.descrizione}
+                  compatta
+                  className="mt-3 text-sm text-white/90"
+                  classeLink="text-white underline-offset-2 hover:underline"
+                />
                 <p className="mt-3 text-sm text-white/90">Ingresso {formattaPrezzo(primo.prezzo_eur)}</p>
               </div>
               <div className={primo.locandina_url ? "flex flex-col gap-4" : "flex flex-col gap-4 sm:items-end"}>
@@ -111,6 +118,7 @@ export function ProssimiEventi() {
                     {formattaPrezzo(ev.prezzo_eur)}
                   </p>
                   {ev.titolo && <p className="text-sm text-slate-500">{ev.titolo}</p>}
+                  <DescrizioneEvento testo={ev.descrizione} compatta className="mt-1 text-sm text-slate-600" />
                   </div>
                 </div>
                 <div className="flex items-center gap-4 sm:shrink-0">

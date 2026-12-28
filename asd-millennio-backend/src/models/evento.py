@@ -52,7 +52,8 @@ class EventoCampo(Base):
     # Correzione manuale del contatore (es. chi entra senza aver prenotato).
     presenze_manuali = Column(SmallInteger, nullable=False, default=0)
     stato = Column(StatoEvento, nullable=False, default="programmato")
-    note = Column(Text, nullable=True)
+    note = Column(Text, nullable=True)                 # interne, solo dirigenza
+    descrizione = Column(Text, nullable=True)          # pubblica: sito, area soci
     # Quando è stata caricata la locandina (None = nessuna): entra nell'URL pubblico
     # dell'immagine, così ogni nuova locandina invalida la cache dei browser.
     locandina_at = Column(DateTime(timezone=True), nullable=True)

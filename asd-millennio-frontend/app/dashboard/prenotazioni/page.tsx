@@ -6,6 +6,7 @@ import Link from "next/link";
 import toast from "react-hot-toast";
 import { clsx } from "clsx";
 import { ContatorePresenze } from "@/components/eventi/ContatorePresenze";
+import { DescrizioneEvento } from "@/components/eventi/DescrizioneEvento";
 import { Locandina } from "@/components/eventi/Locandina";
 import {
   annullaPrenotazioneEvento,
@@ -262,6 +263,12 @@ export default function PrenotaEventiPage() {
                           {formattaOra(ev.ora_inizio)}–{formattaOra(ev.ora_fine)} · {etichettaSport(ev.sport)}
                         </p>
                         {ev.titolo && <p className="text-sm text-gray-500">{ev.titolo}</p>}
+                        <DescrizioneEvento
+                          testo={ev.descrizione}
+                          compatta
+                          className="mt-1 text-sm text-gray-600"
+                          classeLink="text-blue-700 hover:underline"
+                        />
                         <p className="mt-1 text-sm font-semibold text-gray-800">Ingresso {formattaPrezzo(ev.prezzo_eur)}</p>
                       </div>
                     </div>

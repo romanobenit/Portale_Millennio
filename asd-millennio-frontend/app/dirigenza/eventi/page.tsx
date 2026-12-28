@@ -5,6 +5,7 @@ import { addDays, format, subDays } from "date-fns";
 import toast from "react-hot-toast";
 import { clsx } from "clsx";
 import { ContatorePresenze } from "@/components/eventi/ContatorePresenze";
+import { DescrizioneEvento } from "@/components/eventi/DescrizioneEvento";
 import { Locandina } from "@/components/eventi/Locandina";
 import {
   aggiornaEvento,
@@ -53,6 +54,7 @@ interface FormEvento {
   prezzo_eur: string;
   posti_max: string;
   note: string;
+  descrizione: string;
 }
 
 const FORM_VUOTO: FormEvento = {
@@ -64,6 +66,7 @@ const FORM_VUOTO: FormEvento = {
   prezzo_eur: "5",
   posti_max: "16",
   note: "",
+  descrizione: "",
 };
 
 function formDaEvento(ev: EventoDirigenza): FormEvento {
@@ -76,6 +79,7 @@ function formDaEvento(ev: EventoDirigenza): FormEvento {
     prezzo_eur: String(Number(ev.prezzo_eur)),
     posti_max: String(ev.posti_max),
     note: ev.note ?? "",
+    descrizione: ev.descrizione ?? "",
   };
 }
 
@@ -120,6 +124,7 @@ export default function EventiDirigenzaPage() {
       prezzo_eur: Number(form.prezzo_eur),
       posti_max: Number(form.posti_max),
       note: form.note.trim() || null,
+      descrizione: form.descrizione.trim() || null,
     };
     setSalvando(true);
     try {
@@ -246,6 +251,20 @@ export default function EventiDirigenzaPage() {
               />
             </label>
             <label className="block sm:col-span-2">
+              <span className="mb-1 block text-xs font-medium text-gray-700">
+                Descrizione (facoltativa, visibile sul sito e nell&apos;area soci)
+              </span>
+              <textarea
+                className={input}
+                rows={4}
+                maxLength={2000}
+                placeholder="Es. programma della serata, livello consigliato, cosa portare…"
+                value={form.descrizione}
+                onChange={(e) => setForm({ ...form, descrizione: e.target.value })}
+              />
+              <span className="mt-1 block text-right text-xs text-gray-400">{form.descrizione.length}/2000</span>
+            </label>
+            <label className="block sm:col-span-2">
               <span className="mb-1 block text-xs font-medium text-gray-700">Note (visibili solo alla dirigenza)</span>
               <textarea className={input} rows={2} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} />
             </label>
@@ -297,6 +316,12 @@ export default function EventiDirigenzaPage() {
                     {formattaOra(ev.ora_inizio)}–{formattaOra(ev.ora_fine)} · {etichettaSport(ev.sport)} · {formattaPrezzo(ev.prezzo_eur)}
                   </p>
                   {ev.titolo && <p className="text-sm text-gray-500">{ev.titolo}</p>}
+                  <DescrizioneEvento
+                    testo={ev.descrizione}
+                    compatta
+                    className="mt-1 text-sm text-gray-600"
+                    classeLink="text-blue-700 hover:underline"
+                  />
                   <p className="mt-1 text-xs text-gray-500">
                     Online {ev.confermati_online} · In sede {ev.confermati_in_sede} · Manuali {ev.presenze_manuali}
                   </p>

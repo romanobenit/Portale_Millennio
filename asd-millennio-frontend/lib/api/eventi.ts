@@ -5,6 +5,7 @@ export type Modalita = "online" | "in_sede";
 export interface EventoPubblico {
   id: string;
   titolo: string | null;
+  descrizione: string | null; // testo semplice, a capo conservati
   sport: string[];
   data: string; // YYYY-MM-DD
   ora_inizio: string; // HH:MM:SS
@@ -100,6 +101,7 @@ export interface EventoInput {
   prezzo_eur: number;
   posti_max: number;
   note?: string | null;
+  descrizione?: string | null;
 }
 
 // ── pubblico (nessun token: usabile anche dalle pagine del sito) ─────────────
