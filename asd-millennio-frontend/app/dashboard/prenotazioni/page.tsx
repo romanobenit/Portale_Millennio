@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { clsx } from "clsx";
-import { ContatorePresenze } from "@/components/eventi/ContatorePresenze";
+import { PostiDisponibili } from "@/components/eventi/PostiDisponibili";
 import { SchedePickleball } from "@/components/pickleball/SchedePickleball";
 import { BadgeTorneo } from "@/components/eventi/BadgeTorneo";
 import { DescrizioneEvento } from "@/components/eventi/DescrizioneEvento";
@@ -208,7 +208,12 @@ export default function PrenotaEventiPage() {
                   className="flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
-                    <p className="font-medium capitalize text-gray-900">{formattaDataEvento(p.evento.data)}</p>
+                    <p className={clsx("font-medium text-gray-900", !p.evento.titolo && "capitalize")}>
+                      {p.evento.titolo || formattaDataEvento(p.evento.data)}
+                    </p>
+                    {p.evento.titolo && (
+                      <p className="text-sm capitalize text-gray-700">{formattaDataEvento(p.evento.data)}</p>
+                    )}
                     <p className="text-sm text-gray-600">
                       {formattaOra(p.evento.ora_inizio)}–{formattaOra(p.evento.ora_fine)} · {etichettaSport(p.evento.sport)} ·{" "}
                       {formattaPrezzo(p.importo_eur)}
@@ -271,11 +276,13 @@ export default function PrenotaEventiPage() {
                       )}
                       <div className="min-w-0">
                         {ev.tipo === "torneo" && <BadgeTorneo className="mb-1" />}
-                        <p className="font-semibold capitalize text-gray-900">{formattaDataEvento(ev.data)}</p>
+                        <p className={clsx("font-semibold text-gray-900", !ev.titolo && "capitalize")}>
+                          {ev.titolo || formattaDataEvento(ev.data)}
+                        </p>
+                        {ev.titolo && <p className="text-sm capitalize text-gray-700">{formattaDataEvento(ev.data)}</p>}
                         <p className="text-sm text-gray-600">
                           {formattaOra(ev.ora_inizio)}–{formattaOra(ev.ora_fine)} · {etichettaSport(ev.sport)}
                         </p>
-                        {ev.titolo && <p className="text-sm text-gray-500">{ev.titolo}</p>}
                         <DescrizioneEvento
                           testo={ev.descrizione}
                           compatta
@@ -285,12 +292,7 @@ export default function PrenotaEventiPage() {
                         <p className="mt-1 text-sm font-semibold text-gray-800">Ingresso {formattaPrezzo(ev.prezzo_eur)}</p>
                       </div>
                     </div>
-                    <ContatorePresenze
-                      partecipanti={ev.partecipanti}
-                      postiMax={ev.posti_max}
-                      inListaAttesa={ev.in_lista_attesa}
-                      completo={ev.completo}
-                    />
+                    <PostiDisponibili postiLiberi={ev.posti_liberi} completo={ev.completo} />
                   </div>
 
                   {!mia && motivoNonPrenotabile(abilitatoFinoAl, ev.data) ? (

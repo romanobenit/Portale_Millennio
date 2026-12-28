@@ -25,3 +25,12 @@ def test_tipo_non_valido():
 
 def test_aggiornamento_senza_tipo_non_lo_tocca():
     assert "tipo" not in EventoUpdate(titolo="x").model_dump(exclude_unset=True)
+
+
+def test_risposta_pubblica_senza_presenze():
+    from schemas.eventi import EventoDirigenzaResponse, EventoPubblicoResponse
+
+    pubblici = set(EventoPubblicoResponse.model_fields)
+    assert {"partecipanti", "posti_max", "in_lista_attesa"}.isdisjoint(pubblici)
+    assert {"posti_liberi", "completo"} <= pubblici
+    assert {"partecipanti", "posti_max", "in_lista_attesa"} <= set(EventoDirigenzaResponse.model_fields)

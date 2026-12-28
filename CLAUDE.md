@@ -497,7 +497,10 @@ nel database solo per lo storico (nessun modello ORM le usa più).
 - Annullamento di un evento da parte della dirigenza → rimborso di tutti gli online (Stripe, o in credito per
   chi ha pagato col credito) + email ai partecipanti.
 - Home pubblica e pagina `/eventi`: un evento in evidenza (il primo con la locandina, cioè sponsorizzato;
-  altrimenti il più vicino) + elenco degli altri, ciascuno col contatore.
+  altrimenti il più vicino) + elenco degli altri. Ovunque il **titolo** (se c'è) viene prima della data.
+- **Posti**: al pubblico e ai soci solo i **posti disponibili** («N posti disponibili» / «Posti esauriti»,
+  componente `PostiDisponibili`): l'API pubblica non espone partecipanti, posti massimi né lunghezza della lista
+  d'attesa. Il contatore completo (`ContatorePresenze`) e l'elenco dei partecipanti restano alla dirigenza.
 - **Locandina** facoltativa per evento (dirigenza: `PUT|DELETE /dirigenza/eventi/{id}/locandina`): JPG/PNG/WebP
   fino a 8 MB, sempre ricompressa in JPEG (max 1600 px, senza EXIF) e salvata in `locandine_evento`. Servita
   pubblicamente da `GET /eventi/{id}/locandina?v=…` (URL versionato, cache lunga); compare in home e in

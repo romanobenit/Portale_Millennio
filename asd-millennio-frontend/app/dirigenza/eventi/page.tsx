@@ -153,7 +153,7 @@ export default function EventiDirigenzaPage() {
 
   const annulla = async (ev: EventoDirigenza) => {
     const msg =
-      `Annullare l'evento di ${formattaDataEvento(ev.data)}?\n\n` +
+      `Annullare l'evento ${ev.titolo ? `«${ev.titolo}» ` : ""}di ${formattaDataEvento(ev.data)}?\n\n` +
       "I pagamenti online verranno rimborsati e i partecipanti avvisati via email. L'operazione non si può annullare.";
     if (!window.confirm(msg)) return;
     try {
@@ -331,19 +331,19 @@ export default function EventiDirigenzaPage() {
             >
               <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
-                  <p className="font-semibold capitalize text-gray-900">
-                    {formattaDataEvento(ev.data)}
+                  {ev.tipo === "torneo" && <BadgeTorneo className="mb-1" />}
+                  <p className={clsx("font-semibold text-gray-900", !ev.titolo && "capitalize")}>
+                    {ev.titolo || formattaDataEvento(ev.data)}
                     {ev.stato === "annullato" && (
                       <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium normal-case text-red-700">
                         Annullato
                       </span>
                     )}
                   </p>
+                  {ev.titolo && <p className="text-sm capitalize text-gray-700">{formattaDataEvento(ev.data)}</p>}
                   <p className="text-sm text-gray-600">
                     {formattaOra(ev.ora_inizio)}–{formattaOra(ev.ora_fine)} · {etichettaSport(ev.sport)} · {formattaPrezzo(ev.prezzo_eur)}
                   </p>
-                  {ev.tipo === "torneo" && <BadgeTorneo className="mt-1" />}
-                  {ev.titolo && <p className="text-sm text-gray-500">{ev.titolo}</p>}
                   <DescrizioneEvento
                     testo={ev.descrizione}
                     compatta
