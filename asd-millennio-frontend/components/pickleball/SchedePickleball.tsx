@@ -17,7 +17,12 @@ const SCHEDE = [
 export function SchedePickleball() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Sezioni pickleball" className="flex gap-1 overflow-x-auto border-b border-gray-200">
+    // Linea di base disegnata con un'ombra interna (non con un bordo + margine negativo): così le schede
+    // non sporgono di un pixel e non compare la barra di scorrimento verticale.
+    <nav
+      aria-label="Sezioni pickleball"
+      className="flex gap-1 overflow-x-auto overflow-y-hidden shadow-[inset_0_-1px_0_0_#e5e7eb]"
+    >
       {SCHEDE.map((s) => {
         const attiva = pathname === s.href;
         return (
@@ -26,7 +31,7 @@ export function SchedePickleball() {
             href={s.href}
             aria-current={attiva ? "page" : undefined}
             className={clsx(
-              "-mb-px whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors",
+              "whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors",
               attiva
                 ? "border-blue-700 text-blue-700"
                 : "border-transparent text-gray-600 hover:border-gray-300 hover:text-gray-900",
