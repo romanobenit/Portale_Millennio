@@ -415,7 +415,16 @@ export interface SocioAnagraficaPagina {
   total: number;
   page: number;
   limit: number;
+  per_sport: Record<string, number>; // soci per categoria; "nessuna" = senza tessera, "tutti" = totale
 }
+
+/** Categorie di tessera nell'ordine in cui si mostrano nella pagina Soci. */
+export const CATEGORIE_SOCI = ["volley", "badminton", "kung_fu", "pickleball", "sostenitore", "community"] as const;
+
+export const ETICHETTE_CATEGORIA: Record<string, string> = {
+  volley: "Pallavolo", badminton: "Badminton", kung_fu: "Kung Fu", pickleball: "Pickleball",
+  sostenitore: "Sostenitore", community: "Community", nessuna: "Senza tessera",
+};
 
 export interface SocioAnagraficaDettaglio {
   socio_id: string;
@@ -435,9 +444,69 @@ export interface SocioAnagraficaDettaglio {
 
 export type ModificaAnagrafica = NonNullable<ModificaTesseramento["socio"]>;
 
-export async function fetchAnagraficaSoci(q: string, page = 1, limit = 20): Promise<SocioAnagraficaPagina> {
+export async function fetchAnagraficaSoci(
+  q: string,
+  page = 1,
+  limit = 20,
+  sport: string | null = null,
+): Promise<SocioAnagraficaPagina> {
   const { data } = await apiClient.get<SocioAnagraficaPagina>("/dirigenza/soci", {
-    params: { ...(q.trim() ? { q: q.trim() } : {}), page, limit },
+    params: { ...(q.trim() ? { q: q.trim() } : {}), ...(sport ? { sport } : {}), page, limit },
+  });
+  return data;
+}
+
+// ─── Scadenze dei soci (dirigenza) ───────────────────────────────────────────
+
+export type StatoScadenza = "scaduta" | "in_scadenza" | "mancante" | "da_pagare" | "ok";
+
+export interface ScadenzaVoce {
+  data: string | null;
+  stato: StatoScadenza | null; // null = non previsto per la categoria
+  dettaglio: string | null;
+}
+
+export interface ScadenzaSocioRiga {
+  socio_id: string;
+  tessera_id: string;
+  nome: string;
+  cognome: string;
+  is_minor: boolean;
+  categoria: string;
+  numero_tessera: string;
+  stato_tessera: string;
+  anno_sportivo: string | null;
+  quota: ScadenzaVoce;
+  certificato: ScadenzaVoce;
+  tessera_esterna: ScadenzaVoce;
+  da_sistemare: boolean;
+}
+
+export interface ScadenzeSociPagina {
+  items: ScadenzaSocioRiga[];
+  total: number;
+  page: number;
+  limit: number;
+  da_sistemare_per_sport: Record<string, number>;
+  tessere_per_sport: Record<string, number>;
+}
+
+export async function fetchScadenzeSoci(filtri: {
+  q?: string;
+  sport?: string | null;
+  soloDaSistemare?: boolean;
+  page?: number;
+  limit?: number;
+}): Promise<ScadenzeSociPagina> {
+  const q = filtri.q?.trim();
+  const { data } = await apiClient.get<ScadenzeSociPagina>("/dirigenza/soci/scadenze", {
+    params: {
+      ...(q ? { q } : {}),
+      ...(filtri.sport ? { sport: filtri.sport } : {}),
+      ...(filtri.soloDaSistemare ? { solo_da_sistemare: true } : {}),
+      page: filtri.page ?? 1,
+      limit: filtri.limit ?? 50,
+    },
   });
   return data;
 }

@@ -534,7 +534,14 @@ checksum e unico, data di nascita solo per maggiorenni e senza renderli minorenn
 erogazione liberale): quelle si sospendono; i checkout mai completati spariscono con la tessera. Il socio resta in
 anagrafica (per cancellarlo c'è la procedura GDPR). Nei log solo id e nomi dei campi.
 
-**Anagrafica soci (dirigenza)** (`modules/soci/anagrafica_dirigenza.py`, `GET /dirigenza/soci?q=&page=&limit=`,
+**Soci (dirigenza)** — voce «Soci» del menu, due pagine con due pulsanti in cima: «Anagrafica per sport» e «Scadenze».
+**Scadenze** (`modules/soci/scadenze_soci.py`, `GET /dirigenza/soci/scadenze?sport=&solo_da_sistemare=&q=`; UI
+`/dirigenza/soci/scadenze`): per ogni socio e categoria l'ultima tessera (attiva, da pagare o scaduta) con quota
+(validità della tessera / «quota da pagare»; la community non scade), certificato medico (non previsto per sostenitori e
+community) e, per la community, tessera dell'altra ASD. «Da sistemare» = scaduto, entro 30 giorni, da pagare o
+mancante; solo informativo, non cambia le tessere. Soci cancellati esclusi.
+**Anagrafica** (`modules/soci/anagrafica_dirigenza.py`, `GET /dirigenza/soci?q=&sport=&page=&limit=`, `sport` anche
+`nessuna` = senza tessera, conteggi per sport in `per_sport`;
 `GET|PATCH /dirigenza/soci/{socio_id}`; UI `/dirigenza/soci`): elenco di **tutti** i soci, anche senza tessera
 (registrati sul sito, abbinati ai risultati del pickleball), con ricerca per nome, cognome, email o CF. Correzione
 dell'anagrafica con le **stesse regole** di «Modifica» (funzione comune `modifica_anagrafica`); pulsante per le

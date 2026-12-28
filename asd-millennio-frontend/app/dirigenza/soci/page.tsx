@@ -2,19 +2,23 @@
 
 import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { fetchAnagraficaSoci, type SocioAnagraficaPagina } from "@/lib/api/tesseramento";
+import {
+  CATEGORIE_SOCI,
+  ETICHETTE_CATEGORIA as CAT_LABEL,
+  fetchAnagraficaSoci,
+  type SocioAnagraficaPagina,
+} from "@/lib/api/tesseramento";
 import { AnagraficaSocio } from "@/components/soci/AnagraficaSocio";
+import { FiltroSport, SchedeSoci } from "@/components/dirigenza/SchedeSoci";
 
-const CAT_LABEL: Record<string, string> = {
-  volley: "Pallavolo", badminton: "Badminton", kung_fu: "Kung Fu", pickleball: "Pickleball",
-  sostenitore: "Sostenitore", community: "Community",
-};
 const LIMIT = 25;
+const FILTRI = [...CATEGORIE_SOCI, "nessuna"] as const;
 
-export default function AnagraficaSociPage() {
+export default function SociPage() {
   const [q, setQ] = useState("");
   const [cerca, setCerca] = useState("");
   const [page, setPage] = useState(1);
+  const [sport, setSport] = useState<string | null>(null);
   const [dati, setDati] = useState<SocioAnagraficaPagina | null>(null);
   const [loading, setLoading] = useState(true);
   const [aperto, setAperto] = useState<string | null>(null);
@@ -30,11 +34,11 @@ export default function AnagraficaSociPage() {
 
   const carica = useCallback(() => {
     setLoading(true);
-    fetchAnagraficaSoci(cerca, page, LIMIT)
+    fetchAnagraficaSoci(cerca, page, LIMIT, sport)
       .then(setDati)
       .catch((e: unknown) => toast.error(e instanceof Error ? e.message : "Impossibile caricare i soci"))
       .finally(() => setLoading(false));
-  }, [cerca, page]);
+  }, [cerca, page, sport]);
 
   useEffect(carica, [carica]);
 
@@ -44,11 +48,26 @@ export default function AnagraficaSociPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Anagrafica soci</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Soci</h1>
         <p className="mt-1 text-sm text-gray-500">
-          Tutti i soci registrati, anche senza tessera. Correggi nome, cognome, codice fiscale e recapiti.
+          Tutti i soci registrati, anche senza tessera, divisi per sport. Correggi nome, cognome, codice fiscale e
+          recapiti.
         </p>
       </div>
+
+      <SchedeSoci />
+
+      <FiltroSport
+        valori={FILTRI}
+        scelto={sport}
+        onScegli={(v) => {
+          setSport(v);
+          setPage(1);
+        }}
+        conteggi={dati?.per_sport ?? {}}
+        etichette={CAT_LABEL}
+        totale={dati?.per_sport.tutti}
+      />
 
       <div className="flex flex-wrap items-center gap-3">
         <input
@@ -59,7 +78,12 @@ export default function AnagraficaSociPage() {
           aria-label="Cerca soci"
           className="w-full max-w-md rounded-lg border border-gray-300 px-3 py-2 text-sm"
         />
-        {dati && <span className="text-sm text-gray-500">{dati.total} {dati.total === 1 ? "socio" : "soci"}</span>}
+        {dati && (
+          <span className="text-sm text-gray-500">
+            {dati.total} {dati.total === 1 ? "socio" : "soci"}
+            {sport && ` · ${CAT_LABEL[sport] ?? sport}`}
+          </span>
+        )}
       </div>
 
       <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
