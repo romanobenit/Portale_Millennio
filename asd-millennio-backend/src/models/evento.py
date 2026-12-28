@@ -43,6 +43,8 @@ class EventoCampo(Base):
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     titolo = Column(String, nullable=True)
+    # "partita" (ingresso libero per la durata) o "torneo" (in evidenza e prima degli altri nell'area soci)
+    tipo = Column(String(20), nullable=False, default="partita", server_default="partita")
     sport = Column(ARRAY(String), nullable=False, default=list)
     data = Column(Date, nullable=False, index=True)
     ora_inizio = Column(Time, nullable=False)

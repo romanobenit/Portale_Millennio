@@ -7,6 +7,8 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 SPORT_VALIDI = {"volley", "badminton", "kung_fu", "pickleball"}
 
+TipoEvento = Literal["partita", "torneo"]
+
 
 def _valida_sport(v: list[str]) -> list[str]:
     pulito = [s.strip().lower() for s in v if s and s.strip()]
@@ -36,6 +38,7 @@ def _pulisci_descrizione(v: str | None) -> str | None:
 
 class EventoCreate(BaseModel):
     titolo: str | None = Field(None, max_length=120)
+    tipo: TipoEvento = "partita"
     sport: list[str]
     data: date
     ora_inizio: time
@@ -57,6 +60,7 @@ class EventoCreate(BaseModel):
 
 class EventoUpdate(BaseModel):
     titolo: str | None = Field(None, max_length=120)
+    tipo: TipoEvento | None = None
     sport: list[str] | None = None
     data: date | None = None
     ora_inizio: time | None = None
@@ -105,6 +109,7 @@ class AnnullaPrenotazioneRequest(BaseModel):
 class EventoPubblicoResponse(BaseModel):
     id: UUID
     titolo: str | None
+    tipo: TipoEvento = "partita"
     descrizione: str | None = None
     sport: list[str]
     data: date

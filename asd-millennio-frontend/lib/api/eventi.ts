@@ -2,9 +2,12 @@ import { apiClient } from "./client";
 
 export type Modalita = "online" | "in_sede";
 
+export type TipoEvento = "partita" | "torneo";
+
 export interface EventoPubblico {
   id: string;
   titolo: string | null;
+  tipo: TipoEvento;
   descrizione: string | null; // testo semplice, a capo conservati
   sport: string[];
   data: string; // YYYY-MM-DD
@@ -94,6 +97,7 @@ export interface SocioRicerca {
 
 export interface EventoInput {
   titolo?: string | null;
+  tipo?: TipoEvento;
   sport: string[];
   data: string;
   ora_inizio: string;
@@ -267,4 +271,9 @@ export function motivoNonPrenotabile(abilitatoFinoAl: string | null, dataEvento:
     return `La tessera vale fino al ${formattaData(abilitatoFinoAl)}: per questo evento va rinnovata o aggiornata.`;
   }
   return null;
+}
+
+/** Area soci: prima i tornei, poi le altre partite; dentro ciascun gruppo resta l'ordine per data. */
+export function ordinaPerPriorita<T extends Pick<EventoPubblico, "tipo">>(eventi: T[]): T[] {
+  return [...eventi.filter((e) => e.tipo === "torneo"), ...eventi.filter((e) => e.tipo !== "torneo")];
 }
