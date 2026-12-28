@@ -502,6 +502,11 @@ nel database solo per lo storico (nessun modello ORM le usa più).
   fino a 8 MB, sempre ricompressa in JPEG (max 1600 px, senza EXIF) e salvata in `locandine_evento`. Servita
   pubblicamente da `GET /eventi/{id}/locandina?v=…` (URL versionato, cache lunga); compare in home e in
   `/dashboard/prenotazioni`.
+  Cliccandola si apre a tutto schermo (componente `Locandina`): un clic la ingrandisce alla dimensione reale,
+  Esc / X / clic fuori la chiudono.
+- **Descrizione** facoltativa per evento (`eventi_campo.descrizione`, testo semplice fino a 2000 caratteri, gli a
+  capo restano): **pubblica**, in home, `/eventi`, area soci e dirigenza (i testi lunghi si aprono con «Leggi
+  tutto»). Le **note** restano interne alla dirigenza.
 
 **Endpoint:** `GET /eventi` (pubblico), `GET /eventi/mie`, `POST /eventi/{id}/prenota`,
 `POST /eventi/prenotazioni/{id}/annulla`, `POST|DELETE /eventi/{id}/lista-attesa`;

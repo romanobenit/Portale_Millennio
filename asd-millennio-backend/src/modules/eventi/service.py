@@ -134,6 +134,7 @@ class EventiService:
         return dict(
             id=ev.id,
             titolo=ev.titolo,
+            descrizione=ev.descrizione,
             sport=list(ev.sport or []),
             data=ev.data,
             ora_inizio=ev.ora_inizio,
@@ -673,7 +674,7 @@ class EventiService:
         if ev.stato != "programmato":
             raise HTTPException(status.HTTP_409_CONFLICT, detail="Un evento annullato non si può modificare")
         for campo, valore in data.model_dump(exclude_unset=True).items():
-            if valore is not None or campo in ("titolo", "note"):
+            if valore is not None or campo in ("titolo", "note", "descrizione"):
                 setattr(ev, campo, valore)
         if ev.ora_fine <= ev.ora_inizio:
             raise HTTPException(
