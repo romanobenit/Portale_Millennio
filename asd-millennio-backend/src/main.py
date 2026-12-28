@@ -81,6 +81,7 @@ from modules.dirigenza.router import router as dirigenza_router
 from modules.eventi.router import dirigenza_router as dirigenza_eventi_router
 from modules.credito.router import dirigenza_router as dirigenza_credito_router
 from modules.credito.router import router as credito_router
+from modules.pagamenti_soci.router import router as dirigenza_pagamenti_router
 from modules.eventi.router import router as eventi_router
 from modules.pickleball.router import dirigenza_router as dirigenza_pickleball_router
 from modules.pickleball.router import router as pickleball_router
@@ -104,6 +105,7 @@ app.include_router(pickleball_router, prefix=PREFIX)
 app.include_router(dirigenza_pickleball_router, prefix=PREFIX)
 app.include_router(credito_router, prefix=PREFIX)
 app.include_router(dirigenza_credito_router, prefix=PREFIX)
+app.include_router(dirigenza_pagamenti_router, prefix=PREFIX)
 app.include_router(tracker_router, prefix=PREFIX)
 app.include_router(voucher_router, prefix=PREFIX)
 app.include_router(dirigenza_voucher_router, prefix=PREFIX)

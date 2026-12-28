@@ -634,6 +634,15 @@ si può eliminare. In home (`GET /voucher/home`, sezione «I premiati del torneo
 grafica + nome abbreviato, mai minori, ospiti nascosti dalla classifica o soci cancellati (la procedura GDPR toglie grafica
 e visibilità). Non è credito interno: niente valore in euro, niente trasferimenti.
 
+**Pagamenti soci** (`modules/pagamenti_soci/`, tabella `pagamenti_soci`; Dicembre 2026; voce «Pagamenti soci» in
+dirigenza, `/dirigenza/pagamenti`, solo `dirigenza`): **registro** delle quote della tessera (anche pagate in sede) e
+delle **rate dei corsi** (solo sport), con periodicità (una tantum/mensile/trimestrale/semestrale/annuale), periodo,
+scadenza, importo e **metodo** (contanti, bonifico, POS, assegno, altro). Stati `da_pagare`/`pagato`/`annullato`;
+«in ritardo» = da pagare con scadenza passata (calcolato). Più rate in una volta (max 12, regole in `regole.py`).
+Le quote pagate online con Stripe (`pagamento_tessera`) compaiono accanto in sola lettura. Non sposta denaro, non tocca
+tessere né credito interno; non si cancella (si annulla). Filtri: periodo (sovrapposizione), tipo, sport, stato, socio;
+riepilogo incassato / da incassare / in ritardo. Endpoint `GET|POST /dirigenza/pagamenti`, `PATCH /dirigenza/pagamenti/{id}`.
+
 **Credito interno** (`modules/credito/`, tabella `movimenti_credito`): un **registro**, non una moneta.
 - Si usa **solo per servizi dell'associazione** (per ora gli ingressi agli eventi). **Niente trasferimenti
   fra soci, niente prelievi, nessun circuito esterno**: non aggiungerli senza verifica normativa e decisione

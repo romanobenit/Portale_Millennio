@@ -116,6 +116,16 @@ const NAV_ITEMS = [
     ),
   },
   {
+    href: "/dirigenza/pagamenti",
+    label: "Pagamenti soci",
+    icon: (
+      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+          d="M9 14l2 2 4-4M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2m-9 0h10a2 2 0 012 2v10a2 2 0 01-2 2H7a2 2 0 01-2-2V9a2 2 0 012-2z" />
+      </svg>
+    ),
+  },
+  {
     href: "/dirigenza/quote",
     label: "Quote tessera",
     icon: (
