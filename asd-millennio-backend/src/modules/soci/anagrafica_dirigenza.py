@@ -39,12 +39,38 @@ def filtro_ricerca(q: str):
     return condizioni
 
 
+def filtro_sport(sport: str):
+    """Soci con una tessera (non in bozza) della categoria; "nessuna" = soci senza tessere."""
+    tessere = select(Tessera.id).where(Tessera.socio_id == Socio.id, Tessera.stato != "bozza")
+    if sport == "nessuna":
+        return ~tessere.exists()
+    return tessere.where(Tessera.sport == sport).exists()
+
+
 class AnagraficaSociService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def lista(self, q: str | None, page: int, limit: int) -> SocioAnagraficaPagina:
+    async def _per_sport(self, condizioni: list) -> dict[str, int]:
+        """Soci per categoria di tessera (le bozze non contano); "nessuna" = senza tessere, "tutti" = totale."""
+        righe = (await self.db.execute(
+            select(Tessera.sport, func.count(func.distinct(Tessera.socio_id)))
+            .join(Socio, Socio.id == Tessera.socio_id)
+            .where(Tessera.stato != "bozza", *condizioni)
+            .group_by(Tessera.sport)
+        )).all()
+        out = {sport: n for sport, n in righe}
+        out["nessuna"] = (await self.db.execute(
+            select(func.count()).select_from(Socio).where(filtro_sport("nessuna"), *condizioni)
+        )).scalar_one()
+        out["tutti"] = (await self.db.execute(select(func.count()).select_from(Socio).where(*condizioni))).scalar_one()
+        return out
+
+    async def lista(self, q: str | None, page: int, limit: int, sport: str | None = None) -> SocioAnagraficaPagina:
         condizioni = filtro_ricerca(q) if q and q.strip() else []
+        per_sport = await self._per_sport(condizioni)
+        if sport:
+            condizioni = [*condizioni, filtro_sport(sport)]
         totale = (await self.db.execute(select(func.count()).select_from(Socio).where(*condizioni))).scalar_one()
         soci = (
             await self.db.execute(
@@ -69,7 +95,7 @@ class AnagraficaSociService:
                 )
                 for s in soci
             ],
-            total=totale, page=page, limit=limit,
+            total=totale, page=page, limit=limit, per_sport=per_sport,
         )
 
     async def _socio(self, socio_id: UUID, *, per_modifica: bool = False) -> Socio:

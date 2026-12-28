@@ -340,6 +340,47 @@ class SocioAnagraficaPagina(BaseModel):
     total: int
     page: int
     limit: int
+    # Soci per categoria (con la ricerca applicata, senza il filtro per sport); "nessuna" = senza tessera,
+    # "tutti" = totale
+    per_sport: dict[str, int] = {}
+
+
+# ─── Scadenze dei soci (dirigenza) ──────────────────────────────────────────
+
+# "scaduta" = data passata, "in_scadenza" = entro i prossimi 30 giorni, "mancante" = certificato non caricato,
+# "da_pagare" = tessera in attesa di pagamento, "ok" = in regola, None = non previsto per la categoria
+StatoScadenza = Literal["scaduta", "in_scadenza", "mancante", "da_pagare", "ok"]
+
+
+class ScadenzaVoce(BaseModel):
+    data: date | None
+    stato: StatoScadenza | None
+    dettaglio: str | None = None            # es. tipo di certificato, ente della tessera esterna
+
+
+class ScadenzaSocioRiga(BaseModel):
+    socio_id: UUID
+    tessera_id: UUID
+    nome: str
+    cognome: str
+    is_minor: bool
+    categoria: str
+    numero_tessera: str
+    stato_tessera: str
+    anno_sportivo: str | None
+    quota: ScadenzaVoce                     # validità della tessera Millennio (o quota da pagare)
+    certificato: ScadenzaVoce               # certificato medico (non previsto per sostenitore e community)
+    tessera_esterna: ScadenzaVoce           # solo community: tessera dell'altra ASD
+    da_sistemare: bool
+
+
+class ScadenzeSociPagina(BaseModel):
+    items: list[ScadenzaSocioRiga]
+    total: int
+    page: int
+    limit: int
+    da_sistemare_per_sport: dict[str, int]  # con la ricerca applicata, senza il filtro per sport
+    tessere_per_sport: dict[str, int]
 
 
 class SocioAnagraficaDettaglio(BaseModel):

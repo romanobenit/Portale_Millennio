@@ -7,11 +7,13 @@ from core.database import get_db
 from core.security import RequireDirigenza
 from modules.soci.anagrafica_dirigenza import AnagraficaSociService
 from modules.soci.gestione_tesseramenti import GestioneTesseramentiService
+from modules.soci.scadenze_soci import ScadenzeSociService
 from schemas.tesseramento import (
     ModificaSocioDati,
     ModificaTesseramentoRequest,
     SocioAnagraficaDettaglio,
     SocioAnagraficaPagina,
+    ScadenzeSociPagina,
     TesseramentoDettaglioResponse,
 )
 
@@ -49,16 +51,38 @@ async def elimina_tesseramento(
 anagrafica_router = APIRouter(prefix="/dirigenza/soci", tags=["Dirigenza — Anagrafica soci"])
 
 
+# Categorie di tessera; "nessuna" = soci senza tessere (solo nell'anagrafica)
+FILTRO_SPORT = "^(volley|badminton|kung_fu|pickleball|sostenitore|community|nessuna)$"
+
+
 @anagrafica_router.get("", response_model=SocioAnagraficaPagina)
 async def lista_soci(
     q: str | None = Query(None, max_length=100),
+    sport: str | None = Query(None, pattern=FILTRO_SPORT),
     page: int = Query(1, ge=1),
     limit: int = Query(20, ge=1, le=100),
     _=RequireDirigenza,
     db: AsyncSession = Depends(get_db, scope="function"),
 ):
-    """Elenco dei soci (anche senza tessera), con ricerca per nome, email o codice fiscale."""
-    return await AnagraficaSociService(db).lista(q, page, limit)
+    """Elenco dei soci (anche senza tessera), con ricerca per nome, email o codice fiscale e filtro per sport."""
+    return await AnagraficaSociService(db).lista(q, page, limit, sport)
+
+
+# Dichiarata prima di /{socio_id}, altrimenti "scadenze" verrebbe letto come id
+@anagrafica_router.get("/scadenze", response_model=ScadenzeSociPagina)
+async def scadenze_soci(
+    q: str | None = Query(None, max_length=100),
+    sport: str | None = Query(None, pattern=FILTRO_SPORT.replace("|nessuna", "")),
+    solo_da_sistemare: bool = False,
+    page: int = Query(1, ge=1),
+    limit: int = Query(50, ge=1, le=200),
+    _=RequireDirigenza,
+    db: AsyncSession = Depends(get_db, scope="function"),
+):
+    """Scadenze per sport: quota della tessera, certificato medico, tessera esterna (community)."""
+    return await ScadenzeSociService(db).elenco(
+        q=q, sport=sport, solo_da_sistemare=solo_da_sistemare, page=page, limit=limit
+    )
 
 
 @anagrafica_router.get("/{socio_id}", response_model=SocioAnagraficaDettaglio)
