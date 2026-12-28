@@ -16,7 +16,7 @@ const NAV_LINKS: { href: string; label: string; highlight?: boolean; sezione?: s
   { href: "/dashboard/minori", label: "I miei minori" },
   // Pickleball si apre su «Unisciti ad una partita» (/dashboard/prenotazioni); l'altra scheda è
   // «Classifica e partite» (/dashboard/pickleball), vedi SchedePickleball
-  { href: "/dashboard/prenotazioni", label: "Pickleball", sezione: ["/dashboard/pickleball"] },
+  { href: "/dashboard/prenotazioni", label: "Pickleball", sezione: ["/dashboard/pickleball", "/dashboard/pickleball/archivio"] },
   { href: "/dashboard/voucher", label: "I miei voucher" },
   { href: "/dashboard/credito", label: "Il mio credito" },
 ];

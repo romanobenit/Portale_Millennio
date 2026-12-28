@@ -352,3 +352,40 @@ class CircuitoResponse(BaseModel):
     categorie: list[str]
     migliori_risultati: int
     righe: list[RigaCircuito]
+
+
+# ─── Archivio partite (soci) ────────────────────────────────────────────────
+
+class GiocatoreArchivio(BaseModel):
+    nome: str                     # "Mario R."; "Giocatore" per chi non deve comparire (minori, profili nascosti)
+    ospite: bool = False
+    squadra: str
+    tu: bool = False              # il socio che guarda
+
+
+class PartitaArchivio(BaseModel):
+    id: UUID
+    formato: str
+    data: date
+    punteggi: list[list[int]]
+    vincitore: str
+    torneo: str | None
+    categoria: str | None = None
+    fase: str | None = None
+    walkover: bool = False
+    fuori_classifica: str | None = None
+    giocatori: list[GiocatoreArchivio]
+
+
+class TorneoArchivio(BaseModel):
+    id: UUID
+    nome: str
+    data: date
+
+
+class ArchivioPartiteResponse(BaseModel):
+    partite: list[PartitaArchivio]
+    totale: int
+    page: int
+    limit: int
+    tornei: list[TorneoArchivio]   # per il filtro: i tornei che hanno partite confermate

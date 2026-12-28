@@ -19,7 +19,9 @@ from core.security import RequireDirigenza, RequireStaff, get_current_user
 from models.socio import Socio
 from modules.pickleball.service import PickleballService
 from modules.pickleball.tornei import TorneiService
+from modules.pickleball.archivio import ArchivioService
 from schemas.pickleball import (
+    ArchivioPartiteResponse,
     CircuitoResponse,
     CollegaOspiteRequest,
     ConfigPickleballSchema,
@@ -107,6 +109,30 @@ async def circuito(
 ):
     """Circuito tornei della stagione per categoria: somma dei migliori piazzamenti."""
     return await TorneiService(db).circuito(anno, categoria, completo=False)
+
+
+@router.get("/archivio", response_model=ArchivioPartiteResponse)
+async def archivio(
+    formato: Formato | None = None,
+    tipo: Literal["torneo", "amichevole"] | None = None,
+    torneo_id: UUID | None = None,
+    solo_mie: bool = False,
+    page: int = Query(1, ge=1),
+    limit: int = Query(20, ge=1, le=50),
+    user: dict = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db, scope="function"),
+):
+    """
+    Archivio delle partite confermate del club (soci autenticati), dalla più recente. Nomi abbreviati;
+    minori, profili nascosti e soci cancellati compaiono come «Giocatore».
+    """
+    viewer = (
+        await db.execute(select(Socio.id).where(Socio.keycloak_user_id == user["sub"]))
+    ).scalar_one_or_none()
+    return await ArchivioService(db).archivio(
+        viewer_id=viewer, formato=formato, tipo=tipo, torneo_id=torneo_id, solo_mie=solo_mie,
+        page=page, limit=limit,
+    )
 
 
 @router.get("/me", response_model=MioPickleballResponse)

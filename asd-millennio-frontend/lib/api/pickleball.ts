@@ -121,6 +121,51 @@ export interface DashboardPickleball {
 
 // ─── Socio ────────────────────────────────────────────────────────────────
 
+// ── archivio partite del club (soci) ─────────────────────────────────────────
+
+export interface GiocatoreArchivio {
+  nome: string; // "Mario R."; "Giocatore" per chi non deve comparire (minori, profili nascosti)
+  ospite: boolean;
+  squadra: "a" | "b";
+  tu: boolean;
+}
+
+export interface PartitaArchivio {
+  id: string;
+  formato: Formato;
+  data: string;
+  punteggi: [number, number][];
+  vincitore: "a" | "b";
+  torneo: string | null;
+  categoria: string | null;
+  fase: string | null;
+  walkover: boolean;
+  fuori_classifica: string | null;
+  giocatori: GiocatoreArchivio[];
+}
+
+export interface ArchivioPartite {
+  partite: PartitaArchivio[];
+  totale: number;
+  page: number;
+  limit: number;
+  tornei: { id: string; nome: string; data: string }[];
+}
+
+export interface FiltriArchivio {
+  formato?: Formato;
+  tipo?: "torneo" | "amichevole";
+  torneo_id?: string;
+  solo_mie?: boolean;
+}
+
+export async function fetchArchivioPartite(filtri: FiltriArchivio, page = 1, limit = 20): Promise<ArchivioPartite> {
+  const { data } = await apiClient.get<ArchivioPartite>("/pickleball/archivio", {
+    params: { ...filtri, solo_mie: filtri.solo_mie || undefined, page, limit },
+  });
+  return data;
+}
+
 export async function fetchMioPickleball(): Promise<MioPickleball> {
   const { data } = await apiClient.get<MioPickleball>("/pickleball/me");
   return data;
@@ -424,7 +469,7 @@ export async function salvaConfigPickleball(input: ConfigPickleball): Promise<Co
 
 // ─── Formattazione ────────────────────────────────────────────────────────
 
-export function formattaPunteggi(p: Partita, dalLatoDi?: "a" | "b"): string {
+export function formattaPunteggi(p: Pick<Partita, "walkover" | "punteggi">, dalLatoDi?: "a" | "b"): string {
   if (p.walkover) return "a tavolino";
   return p.punteggi.map(([a, b]) => (dalLatoDi === "b" ? `${b}-${a}` : `${a}-${b}`)).join(", ");
 }

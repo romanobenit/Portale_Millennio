@@ -8,6 +8,7 @@ import { clsx } from "clsx";
 const SCHEDE = [
   { href: "/dashboard/prenotazioni", label: "Unisciti ad una partita" },
   { href: "/dashboard/pickleball", label: "Classifica e partite" },
+  { href: "/dashboard/pickleball/archivio", label: "Archivio partite" },
 ];
 
 /**
