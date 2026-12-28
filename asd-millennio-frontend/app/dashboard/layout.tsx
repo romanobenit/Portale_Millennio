@@ -17,7 +17,7 @@ const NAV_LINKS = [
   { href: "/dashboard/pickleball", label: "Pickleball" },
   { href: "/dashboard/voucher", label: "I miei voucher" },
   { href: "/dashboard/credito", label: "Il mio credito" },
-  { href: "/dashboard/prenotazioni", label: "Prenota presenza", highlight: true },
+  { href: "/dashboard/prenotazioni", label: "Unisciti ad una partita", highlight: true },
 ];
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {

@@ -49,7 +49,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href={portalLinks.prenotaCampo} className="text-slate-400 transition-colors hover:text-white">
-                  Prenota presenza
+                  Unisciti ad una partita
                 </Link>
               </li>
               <li>
