@@ -8,16 +8,16 @@ import { setAuthToken } from "@/lib/api/client";
 import { fetchMe } from "@/lib/api/soci";
 import { clsx } from "clsx";
 
-const NAV_LINKS = [
+const NAV_LINKS: { href: string; label: string; highlight?: boolean; sezione?: string[] }[] = [
   { href: "/dashboard", label: "Il mio profilo" },
   { href: "/raccolta-fondi", label: "Sostieni e scegli ore" },
   { href: "/dashboard/miei-nft", label: "Il mio sostegno" },
   { href: "/dashboard/tessere", label: "Le mie tessere" },
   { href: "/dashboard/minori", label: "I miei minori" },
-  { href: "/dashboard/pickleball", label: "Pickleball" },
+  // Pickleball comprende anche «Unisciti ad una partita» (/dashboard/prenotazioni), vedi SchedePickleball
+  { href: "/dashboard/pickleball", label: "Pickleball", sezione: ["/dashboard/prenotazioni"] },
   { href: "/dashboard/voucher", label: "I miei voucher" },
   { href: "/dashboard/credito", label: "Il mio credito" },
-  { href: "/dashboard/prenotazioni", label: "Unisciti ad una partita", highlight: true },
 ];
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -97,10 +97,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     );
   }
 
-  const navLinkClass = (href: string, highlight?: boolean) =>
+  const navLinkClass = (href: string, highlight?: boolean, sezione?: string[]) =>
     clsx(
       "block rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-      pathname === href
+      pathname === href || sezione?.includes(pathname)
         ? "bg-blue-700 text-white"
         : highlight
           ? "bg-accent-500 text-white font-semibold hover:bg-accent-600"
@@ -161,7 +161,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         >
           {nomeUtente && <p className="px-3 pb-2 text-sm text-gray-500">Ciao, {nomeUtente}</p>}
           {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className={navLinkClass(link.href, link.highlight)}>
+            <Link key={link.href} href={link.href} className={navLinkClass(link.href, link.highlight, link.sezione)}>
               {link.label}
             </Link>
           ))}
@@ -187,7 +187,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <div className="flex flex-1">
         <nav className="hidden md:block w-56 shrink-0 bg-white border-r border-gray-200 p-4 space-y-1">
           {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className={navLinkClass(link.href, link.highlight)}>
+            <Link key={link.href} href={link.href} className={navLinkClass(link.href, link.highlight, link.sezione)}>
               {link.label}
             </Link>
           ))}

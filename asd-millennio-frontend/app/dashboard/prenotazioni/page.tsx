@@ -6,6 +6,7 @@ import Link from "next/link";
 import toast from "react-hot-toast";
 import { clsx } from "clsx";
 import { ContatorePresenze } from "@/components/eventi/ContatorePresenze";
+import { SchedePickleball } from "@/components/pickleball/SchedePickleball";
 import { DescrizioneEvento } from "@/components/eventi/DescrizioneEvento";
 import { Locandina } from "@/components/eventi/Locandina";
 import {
@@ -155,9 +156,10 @@ export default function PrenotaEventiPage() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">Unisciti ad una partita</h1>
-        <p className="mt-1 text-sm text-gray-500">
+      <div className="space-y-4">
+        <h1 className="text-2xl font-bold text-gray-900">Pickleball</h1>
+        <SchedePickleball />
+        <p className="text-sm text-gray-500">
           L&apos;ingresso vale per tutta la durata dell&apos;evento: arriva quando vuoi e gioca quanto vuoi.
         </p>
       </div>
