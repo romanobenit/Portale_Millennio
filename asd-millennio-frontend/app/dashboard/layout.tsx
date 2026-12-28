@@ -7,18 +7,24 @@ import { getKeycloak, initKeycloakOnce, isDirigenza } from "@/lib/auth/keycloak"
 import { setAuthToken } from "@/lib/api/client";
 import { fetchMe } from "@/lib/api/soci";
 import { clsx } from "clsx";
+import { SchedeProfilo } from "@/components/soci/SchedeProfilo";
+
+// Due sole voci. Le altre pagine sono schede dentro le due sezioni (SchedeProfilo, SchedePickleball):
+// gli indirizzi restano quelli di sempre.
+const SEZIONE_PROFILO = [
+  "/dashboard/tessere",
+  "/dashboard/minori",
+  "/dashboard/credito",
+  "/dashboard/voucher",
+  "/dashboard/miei-nft",
+  "/dashboard/nft",
+  "/dashboard/nft/successo",
+];
 
 const NAV_LINKS: { href: string; label: string; highlight?: boolean; sezione?: string[] }[] = [
-  { href: "/dashboard", label: "Il mio profilo" },
-  { href: "/raccolta-fondi", label: "Sostieni e scegli ore" },
-  { href: "/dashboard/miei-nft", label: "Il mio sostegno" },
-  { href: "/dashboard/tessere", label: "Le mie tessere" },
-  { href: "/dashboard/minori", label: "I miei minori" },
-  // Pickleball si apre su «Unisciti ad una partita» (/dashboard/prenotazioni); l'altra scheda è
-  // «Classifica e partite» (/dashboard/pickleball), vedi SchedePickleball
+  { href: "/dashboard", label: "Il mio profilo", sezione: [...SEZIONE_PROFILO, "/dashboard/onboarding"] },
+  // Pickleball si apre su «Unisciti ad una partita» (/dashboard/prenotazioni)
   { href: "/dashboard/prenotazioni", label: "Pickleball", sezione: ["/dashboard/pickleball", "/dashboard/pickleball/archivio"] },
-  { href: "/dashboard/voucher", label: "I miei voucher" },
-  { href: "/dashboard/credito", label: "Il mio credito" },
 ];
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -194,7 +200,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           ))}
         </nav>
 
-        <main className="flex-1 min-w-0 p-4 md:p-6 max-w-5xl">{children}</main>
+        <main className="flex-1 min-w-0 p-4 md:p-6 max-w-5xl">
+          {(pathname === "/dashboard" || SEZIONE_PROFILO.includes(pathname)) && <SchedeProfilo />}
+          {children}
+        </main>
       </div>
     </div>
   );

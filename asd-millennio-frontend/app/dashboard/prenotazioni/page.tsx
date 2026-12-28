@@ -184,7 +184,7 @@ export default function PrenotaEventiPage() {
             Hai <strong>{formattaPrezzo(saldo)}</strong> di credito: puoi usarlo per pagare gli ingressi.
           </span>
           <Link href="/dashboard/credito" className="font-medium text-blue-700 hover:underline">
-            Il mio credito
+            Vai al saldo
           </Link>
         </div>
       )}
