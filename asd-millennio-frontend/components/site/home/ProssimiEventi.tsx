@@ -56,16 +56,9 @@ export function ProssimiEventi() {
 
         {primo && (
           <article className="mx-auto flex max-w-3xl flex-col overflow-hidden rounded-2xl bg-gradient-to-br from-accent-500 to-brand-600 text-white shadow-lg sm:flex-row">
-            {primo.locandina_url && (
-              <Locandina url={primo.locandina_url} titolo={primo.titolo} intera className="bg-black/20 sm:w-80" />
-            )}
-            <div
-              className={
-                primo.locandina_url
-                  ? "flex flex-1 flex-col justify-end gap-6 p-6 sm:p-8"
-                  : "flex flex-1 flex-col gap-6 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8"
-              }
-            >
+            {/* Senza locandina c'è l'immagine predefinita: l'impaginazione resta la stessa */}
+            <Locandina url={primo.locandina_url} titolo={primo.titolo} intera className="bg-black/20 sm:w-80" />
+            <div className="flex flex-1 flex-col justify-end gap-6 p-6 sm:p-8">
               <div>
                 <p className="text-sm font-semibold uppercase tracking-wider text-white/80">
                   {primo.locandina_url ? "In evidenza" : "Il prossimo evento"}
@@ -86,7 +79,7 @@ export function ProssimiEventi() {
                 />
                 <p className="mt-3 text-sm text-white/90">Ingresso {formattaPrezzo(primo.prezzo_eur)}</p>
               </div>
-              <div className={primo.locandina_url ? "flex flex-col gap-4" : "flex flex-col gap-4 sm:items-end"}>
+              <div className="flex flex-col gap-4">
                 <PostiDisponibili postiLiberi={primo.posti_liberi} completo={primo.completo} tono="scuro" />
                 <Link
                   href={portalLinks.prenotaCampo}
@@ -104,9 +97,7 @@ export function ProssimiEventi() {
             {altri.map((ev) => (
               <li key={ev.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
                 <div className="flex min-w-0 items-center gap-4">
-                  {ev.locandina_url && (
-                    <Locandina url={ev.locandina_url} titolo={ev.titolo} className="h-20 w-14 rounded-md" />
-                  )}
+                  <Locandina url={ev.locandina_url} titolo={ev.titolo} className="h-20 w-14 rounded-md" />
                   <div className="min-w-0">
                   <p className={clsx("font-semibold text-slate-900", !ev.titolo && "capitalize")}>
                     {ev.titolo || formattaDataEvento(ev.data)}
