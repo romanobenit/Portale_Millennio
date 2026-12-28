@@ -26,6 +26,7 @@ import {
   type ProfiloAtleta,
   type StatisticheFormato,
 } from "@/lib/api/pickleball";
+import { SchedePickleball } from "@/components/pickleball/SchedePickleball";
 
 const btnPrimario =
   "rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50 transition-colors";
@@ -354,9 +355,10 @@ export default function PickleballPage() {
 
   return (
     <div className="space-y-6">
-      <div>
+      <div className="space-y-4">
         <h1 className="text-2xl font-bold text-gray-900">Pickleball</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <SchedePickleball />
+        <p className="text-sm text-gray-500">
           Il punteggio del club (Elo) parte da 1200 e cambia a ogni partita confermata: battere chi è più in alto
           vale di più. Singolo e doppio hanno classifiche separate.
         </p>
