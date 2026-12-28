@@ -528,7 +528,8 @@ aggiunta partecipante in sede, ricerca soci, azzeramento assenze).
 **Gestione tesseramenti (dirigenza)** (`modules/soci/gestione_tesseramenti.py`, `GET|PATCH|DELETE
 /dirigenza/tesseramenti/{tessera_id}`; UI: «Modifica» nella tabella di Tesseramenti): correzione della tessera
 (categoria → nuovo numero tessera, mai da/verso `community`; stato attiva/sospesa/scaduta; scadenza; certificato
-medico tipo + scadenza insieme) e dell'anagrafica del socio (nome/cognome ripuliti dagli spazi doppi, CF col
+medico tipo + scadenza insieme; **federazioni** `tessere.federazioni`, anche più di una fra FIBa, FIPAV, FITP e ASI,
+vincolo in DB) e dell'anagrafica del socio (nome/cognome ripuliti dagli spazi doppi, CF col
 checksum e unico, data di nascita solo per maggiorenni e senza renderli minorenni, telefono, indirizzo; **email no**,
 è quella dell'accesso). **Eliminazione** solo di tessere senza pagamenti online registrati (pagato, rimborsato,
 erogazione liberale): quelle si sospendono; i checkout mai completati spariscono con la tessera. Il socio resta in
@@ -632,6 +633,15 @@ scope community social, moneta della community, trasferimenti fra soci e preliev
 si può eliminare. In home (`GET /voucher/home`, sezione «I premiati del torneo») solo i premiati dell'**ultimo torneo** (data del torneo più recente fra i voucher validi con `visibile_in_home`; un voucher senza torneo conta come gruppo a sé, datato all'assegnazione):
 grafica + nome abbreviato, mai minori, ospiti nascosti dalla classifica o soci cancellati (la procedura GDPR toglie grafica
 e visibilità). Non è credito interno: niente valore in euro, niente trasferimenti.
+
+**Pagamenti soci** (`modules/pagamenti_soci/`, tabella `pagamenti_soci`; Dicembre 2026; voce «Pagamenti soci» in
+dirigenza, `/dirigenza/pagamenti`, solo `dirigenza`): **registro** delle quote della tessera (anche pagate in sede) e
+delle **rate dei corsi** (solo sport), con periodicità (una tantum/mensile/trimestrale/semestrale/annuale), periodo,
+scadenza, importo e **metodo** (contanti, bonifico, POS, assegno, altro). Stati `da_pagare`/`pagato`/`annullato`;
+«in ritardo» = da pagare con scadenza passata (calcolato). Più rate in una volta (max 12, regole in `regole.py`).
+Le quote pagate online con Stripe (`pagamento_tessera`) compaiono accanto in sola lettura. Non sposta denaro, non tocca
+tessere né credito interno; non si cancella (si annulla). Filtri: periodo (sovrapposizione), tipo, sport, stato, socio;
+riepilogo incassato / da incassare / in ritardo. Endpoint `GET|POST /dirigenza/pagamenti`, `PATCH /dirigenza/pagamenti/{id}`.
 
 **Credito interno** (`modules/credito/`, tabella `movimenti_credito`): un **registro**, non una moneta.
 - Si usa **solo per servizi dell'associazione** (per ora gli ingressi agli eventi). **Niente trasferimenti

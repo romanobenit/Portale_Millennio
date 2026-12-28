@@ -10,12 +10,19 @@ import {
   type TesseramentoDettaglio,
 } from "@/lib/api/tesseramento";
 
-const CATEGORIE: [string, string][] = [
+const SPORT: [string, string][] = [
   ["volley", "Pallavolo"],
   ["badminton", "Badminton"],
   ["kung_fu", "Kung Fu"],
   ["pickleball", "Pickleball"],
-  ["sostenitore", "Sostenitore"],
+];
+// Community e sostenitore non si scelgono più da qui: se la tessera è già di quel tipo resta com'è
+const NON_SPORT: Record<string, string> = { community: "Community", sostenitore: "Sostenitore" };
+export const FEDERAZIONI: [string, string][] = [
+  ["fiba", "FIBa"],
+  ["fipav", "FIPAV"],
+  ["fitp", "FITP"],
+  ["asi", "ASI"],
 ];
 const STATI: [string, string][] = [
   ["attiva", "Attiva"],
@@ -44,6 +51,7 @@ interface Form {
   data_scadenza: string;
   certificato_medico_tipo: string;
   certificato_medico_scadenza: string;
+  federazioni: string[];
 }
 
 function formDa(d: TesseramentoDettaglio): Form {
@@ -59,13 +67,14 @@ function formDa(d: TesseramentoDettaglio): Form {
     data_scadenza: d.data_scadenza ?? "",
     certificato_medico_tipo: d.certificato_medico_tipo ?? "",
     certificato_medico_scadenza: d.certificato_medico_scadenza ?? "",
+    federazioni: d.federazioni ?? [],
   };
 }
 
 /** Solo i campi cambiati, così il server tocca solo quelli. */
 function modifiche(d: TesseramentoDettaglio, f: Form): ModificaTesseramento {
   const prima = formDa(d);
-  const cambiato = (k: keyof Form) => f[k].trim() !== prima[k].trim();
+  const cambiato = (k: Exclude<keyof Form, "federazioni">) => f[k].trim() !== prima[k].trim();
   const socio: NonNullable<ModificaTesseramento["socio"]> = {};
   if (cambiato("nome")) socio.nome = f.nome;
   if (cambiato("cognome")) socio.cognome = f.cognome;
@@ -81,6 +90,8 @@ function modifiche(d: TesseramentoDettaglio, f: Form): ModificaTesseramento {
     tessera.certificato_medico_tipo = (f.certificato_medico_tipo || null) as "non_agonistico" | "agonistico" | null;
     tessera.certificato_medico_scadenza = f.certificato_medico_scadenza || null;
   }
+  const ordina = (l: string[]) => FEDERAZIONI.map(([k]) => k).filter((k) => l.includes(k));
+  if (ordina(f.federazioni).join() !== ordina(prima.federazioni).join()) tessera.federazioni = ordina(f.federazioni);
   return {
     ...(Object.keys(socio).length ? { socio } : {}),
     ...(Object.keys(tessera).length ? { tessera } : {}),
@@ -113,7 +124,13 @@ export function GestioneTessera({
     return () => window.removeEventListener("keydown", esc);
   }, [onChiudi]);
 
-  const set = (k: keyof Form, v: string) => setF((prev) => (prev ? { ...prev, [k]: v } : prev));
+  const set = (k: Exclude<keyof Form, "federazioni">, v: string) => setF((prev) => (prev ? { ...prev, [k]: v } : prev));
+  const scambiaFederazione = (k: string) =>
+    setF((prev) =>
+      prev
+        ? { ...prev, federazioni: prev.federazioni.includes(k) ? prev.federazioni.filter((x) => x !== k) : [...prev.federazioni, k] }
+        : prev,
+    );
 
   const esegui = async (azione: () => Promise<unknown>, ok: string, chiudi = false) => {
     setInvio(true);
@@ -140,7 +157,7 @@ export function GestioneTessera({
   const salva = () => {
     if (!d || nienteDaSalvare) return;
     if (diff.tessera?.categoria &&
-      !window.confirm("Cambiando categoria la tessera riceve un nuovo numero. Continuare?")) return;
+      !window.confirm("Cambiando sport la tessera riceve un nuovo numero. Continuare?")) return;
     esegui(() => modificaTesseramento(d.tessera_id, diff), "Modifiche salvate");
   };
 
@@ -195,10 +212,10 @@ export function GestioneTessera({
             <h3 className="mt-5 text-sm font-semibold text-gray-900">Tessera</h3>
             <div className="mt-2 grid gap-3 sm:grid-cols-2">
               <label className={label}>
-                Categoria
-                <select value={f.categoria} disabled={community} onChange={(e) => set("categoria", e.target.value)} className={input}>
-                  {community && <option value="community">Community</option>}
-                  {CATEGORIE.map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                Sport
+                <select value={f.categoria} disabled={d.categoria in NON_SPORT} onChange={(e) => set("categoria", e.target.value)} className={input}>
+                  {d.categoria in NON_SPORT && <option value={d.categoria}>{NON_SPORT[d.categoria]}</option>}
+                  {SPORT.map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                 </select>
               </label>
               <label className={label}>
@@ -230,6 +247,17 @@ export function GestioneTessera({
                 </label>
               )}
             </div>
+            <fieldset className="mt-3">
+              <legend className={label}>Federazioni</legend>
+              <div className="mt-1 flex flex-wrap gap-x-5 gap-y-2">
+                {FEDERAZIONI.map(([k, v]) => (
+                  <label key={k} className="inline-flex items-center gap-2 text-sm text-gray-800">
+                    <input type="checkbox" checked={f.federazioni.includes(k)} onChange={() => scambiaFederazione(k)} />
+                    {v}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             {d.verifica_stato === "in_verifica" && (
               <p className="mt-2 text-xs text-blue-700">Tesseramento online ancora in verifica: la conferma si fa dalla coda verifiche.</p>
             )}

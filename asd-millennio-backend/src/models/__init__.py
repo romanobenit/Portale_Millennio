@@ -4,6 +4,7 @@ from models.documento_socio import DocumentoSocio
 from models.evento import EventoCampo, ListaAttesaEvento, PrenotazioneEvento
 from models.pagamento_tessera import PagamentoTessera
 from models.credito import MovimentoCredito
+from models.pagamento_socio import PagamentoSocio
 from models.pickleball import (
     ConfigPickleball,
     GiocatoreOspite,
@@ -56,6 +57,7 @@ __all__ = [
     "RatingOspite",
     "TorneoPickleball",
     "MovimentoCredito",
+    "PagamentoSocio",
     "RatingPickleball",
     "ProfiloAtleta",
     "Voucher",
