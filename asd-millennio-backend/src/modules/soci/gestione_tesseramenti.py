@@ -144,6 +144,7 @@ class GestioneTesseramentiService:
             verifica_stato=t.verifica_stato,
             certificato_medico_tipo=t.certificato_medico_tipo,
             certificato_medico_scadenza=t.certificato_medico_scadenza,
+            federazioni=list(t.federazioni or []),
             socio_id=s.id,
             nome=s.nome,
             cognome=s.cognome,
@@ -190,8 +191,13 @@ class GestioneTesseramentiService:
                     status.HTTP_422_UNPROCESSABLE_ENTITY,
                     detail="Per il certificato medico servono sia il tipo sia la scadenza (o nessuno dei due).",
                 )
+            if "federazioni" in d and d["federazioni"] is None:
+                d["federazioni"] = []
             for campo, valore in d.items():
-                if getattr(t, campo) != valore:
+                attuale = getattr(t, campo)
+                if campo == "federazioni":
+                    attuale = list(attuale or [])
+                if attuale != valore:
                     setattr(t, campo, valore)
                     campi.append(campo)
 

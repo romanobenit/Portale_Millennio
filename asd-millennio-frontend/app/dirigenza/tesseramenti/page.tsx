@@ -15,6 +15,7 @@ const CAT_LABEL: Record<string, string> = {
   volley: "Pallavolo", badminton: "Badminton", kung_fu: "Kung Fu", pickleball: "Pickleball", sostenitore: "Sostenitore",
   community: "Community",
 };
+const SPORT_FILTRO = ["volley", "badminton", "kung_fu", "pickleball"];
 
 const DOC_LABEL: Record<string, string> = {
   identita: "Documento identità",
@@ -243,15 +244,16 @@ export default function VerificheTesseramentiPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">Categoria</label>
+              <label className="block text-xs text-gray-500 mb-1">Sport</label>
               <select
                 value={filtroCategoria}
                 onChange={(e) => setFiltroCategoria(e.target.value)}
                 className="rounded-lg border border-gray-300 px-2 py-1.5 text-sm"
               >
                 <option value="">Tutte</option>
-                {Object.entries(CAT_LABEL).map(([v, label]) => (
-                  <option key={v} value={v}>{label}</option>
+                {/* Solo gli sport: community e sostenitore restano nell'elenco con la loro etichetta */}
+                {SPORT_FILTRO.map((v) => (
+                  <option key={v} value={v}>{CAT_LABEL[v]}</option>
                 ))}
               </select>
             </div>
@@ -284,7 +286,7 @@ export default function VerificheTesseramentiPage() {
                 <tr>
                   <th className="px-4 py-3">Tessera</th>
                   <th className="px-4 py-3">Socio</th>
-                  <th className="px-4 py-3">Categoria</th>
+                  <th className="px-4 py-3">Sport</th>
                   <th className="px-4 py-3">Anno sportivo</th>
                   <th className="px-4 py-3">Scadenza</th>
                   <th className="px-4 py-3">Stato</th>

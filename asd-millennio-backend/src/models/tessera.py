@@ -1,7 +1,7 @@
 import uuid
 
 from sqlalchemy import Column, Date, DateTime, Enum, ForeignKey, String, Text, func
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.dialects.postgresql import ARRAY, UUID
 from sqlalchemy.orm import relationship
 
 from core.database import Base
@@ -28,6 +28,10 @@ TipoCertificatoMedico = Enum(
 )
 
 
+# Codici delle federazioni ed enti di promozione (vedi ck_tessere_federazioni)
+FEDERAZIONI = ("fiba", "fipav", "fitp", "asi")
+
+
 class Tessera(Base):
     __tablename__ = "tessere"
 
@@ -48,6 +52,8 @@ class Tessera(Base):
     # Certificato medico (self-service, informativo — vedi TipoCertificatoMedico)
     certificato_medico_tipo = Column(TipoCertificatoMedico, nullable=True)
     certificato_medico_scadenza = Column(Date, nullable=True)
+    # Federazioni / enti presso cui è registrata la tessera (codici in FEDERAZIONI, vincolo in DB)
+    federazioni = Column(ARRAY(String(10)), nullable=False, default=list, server_default="{}")
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 

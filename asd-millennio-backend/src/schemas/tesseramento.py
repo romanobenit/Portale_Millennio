@@ -264,6 +264,14 @@ class ModificaTesseraDati(BaseModel):
     data_scadenza: date | None = None
     certificato_medico_tipo: Literal["non_agonistico", "agonistico"] | None = None
     certificato_medico_scadenza: date | None = None
+    # FIBa, FIPAV, FITP, ASI: anche più di una (lista vuota = nessuna)
+    federazioni: list[Literal["fiba", "fipav", "fitp", "asi"]] | None = None
+
+    @field_validator("federazioni")
+    @classmethod
+    def _federazioni_ordinate(cls, v):
+        # senza doppioni e sempre nello stesso ordine, così il confronto con quelle salvate è stabile
+        return None if v is None else [f for f in ("fiba", "fipav", "fitp", "asi") if f in v]
 
 
 class ModificaSocioDati(BaseModel):
@@ -298,6 +306,7 @@ class TesseramentoDettaglioResponse(BaseModel):
     verifica_stato: str | None
     certificato_medico_tipo: str | None
     certificato_medico_scadenza: date | None
+    federazioni: list[str] = []
     socio_id: UUID
     nome: str
     cognome: str

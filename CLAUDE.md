@@ -528,7 +528,8 @@ aggiunta partecipante in sede, ricerca soci, azzeramento assenze).
 **Gestione tesseramenti (dirigenza)** (`modules/soci/gestione_tesseramenti.py`, `GET|PATCH|DELETE
 /dirigenza/tesseramenti/{tessera_id}`; UI: «Modifica» nella tabella di Tesseramenti): correzione della tessera
 (categoria → nuovo numero tessera, mai da/verso `community`; stato attiva/sospesa/scaduta; scadenza; certificato
-medico tipo + scadenza insieme) e dell'anagrafica del socio (nome/cognome ripuliti dagli spazi doppi, CF col
+medico tipo + scadenza insieme; **federazioni** `tessere.federazioni`, anche più di una fra FIBa, FIPAV, FITP e ASI,
+vincolo in DB) e dell'anagrafica del socio (nome/cognome ripuliti dagli spazi doppi, CF col
 checksum e unico, data di nascita solo per maggiorenni e senza renderli minorenni, telefono, indirizzo; **email no**,
 è quella dell'accesso). **Eliminazione** solo di tessere senza pagamenti online registrati (pagato, rimborsato,
 erogazione liberale): quelle si sospendono; i checkout mai completati spariscono con la tessera. Il socio resta in

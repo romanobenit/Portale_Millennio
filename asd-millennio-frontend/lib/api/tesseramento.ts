@@ -239,6 +239,7 @@ export interface TesseramentoDettaglio {
   verifica_stato: string | null;
   certificato_medico_tipo: "non_agonistico" | "agonistico" | null;
   certificato_medico_scadenza: string | null;
+  federazioni: string[]; // "fiba" | "fipav" | "fitp" | "asi"
   socio_id: string;
   nome: string;
   cognome: string;
@@ -261,6 +262,7 @@ export interface ModificaTesseramento {
     data_scadenza?: string | null;
     certificato_medico_tipo?: "non_agonistico" | "agonistico" | null;
     certificato_medico_scadenza?: string | null;
+    federazioni?: string[];
   };
   socio?: {
     nome?: string;

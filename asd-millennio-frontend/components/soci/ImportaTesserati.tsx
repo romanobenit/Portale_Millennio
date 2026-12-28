@@ -10,7 +10,6 @@ const CATEGORIE = [
   { value: "badminton", label: "Badminton" },
   { value: "volley", label: "Pallavolo" },
   { value: "kung_fu", label: "Kung Fu" },
-  { value: "sostenitore", label: "Socio sostenitore" },
 ];
 
 const ESITO: Record<string, { label: string; classes: string }> = {
@@ -82,7 +81,7 @@ export function ImportaTesserati({ onFatto }: { onFatto: () => void }) {
 
       <div className="flex flex-wrap items-end gap-3">
         <label className="block">
-          <span className="mb-1 block text-xs font-medium text-gray-700">Categoria</span>
+          <span className="mb-1 block text-xs font-medium text-gray-700">Sport</span>
           <select
             value={categoria}
             onChange={(e) => {

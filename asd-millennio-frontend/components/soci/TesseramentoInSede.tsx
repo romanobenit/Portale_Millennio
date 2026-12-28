@@ -183,7 +183,7 @@ export function TesseramentoInSede({ onFatto }: { onFatto: () => void }) {
 
       <div className="flex flex-wrap items-end gap-3">
         <label className="block">
-          <span className="mb-1 block text-xs font-medium text-gray-700">Categoria</span>
+          <span className="mb-1 block text-xs font-medium text-gray-700">Sport</span>
           <select value={categoria} onChange={(e) => setCategoria(e.target.value)} className={clsx(input, "w-auto")}>
             {CATEGORIE.map((c) => (
               <option key={c.value} value={c.value}>
@@ -198,7 +198,7 @@ export function TesseramentoInSede({ onFatto }: { onFatto: () => void }) {
               Quota da incassare: <strong>€{Number(quota.importo_eur).toFixed(2).replace(".", ",")}</strong>
             </>
           ) : (
-            <span className="text-gray-500">Nessuna quota configurata per questa categoria</span>
+            <span className="text-gray-500">Nessuna quota configurata per questo sport</span>
           )}
         </p>
       </div>

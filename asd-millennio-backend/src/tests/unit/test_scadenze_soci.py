@@ -55,3 +55,16 @@ def test_ordine_prima_da_sistemare():
     ok = riga(_tessera(), _socio(cognome="Abate"), None, OGGI)
     scaduta = riga(_tessera(stato="scaduta", data_scadenza=date(2026, 6, 30)), _socio(cognome="Zeta"), None, OGGI)
     assert sorted([ok, scaduta], key=chiave_ordine)[0] is scaduta
+
+
+def test_federazioni_ordinate_senza_doppioni():
+    import pytest
+    from pydantic import ValidationError
+
+    from schemas.tesseramento import ModificaTesseraDati
+
+    assert ModificaTesseraDati(federazioni=["asi", "fipav", "asi"]).federazioni == ["fipav", "asi"]
+    assert ModificaTesseraDati(federazioni=[]).federazioni == []
+    assert "federazioni" not in ModificaTesseraDati().model_dump(exclude_unset=True)
+    with pytest.raises(ValidationError):
+        ModificaTesseraDati(federazioni=["coni"])
