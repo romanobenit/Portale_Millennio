@@ -5,6 +5,7 @@ import { addDays, format, subDays } from "date-fns";
 import toast from "react-hot-toast";
 import { clsx } from "clsx";
 import { ContatorePresenze } from "@/components/eventi/ContatorePresenze";
+import { BadgeTorneo } from "@/components/eventi/BadgeTorneo";
 import { DescrizioneEvento } from "@/components/eventi/DescrizioneEvento";
 import { Locandina } from "@/components/eventi/Locandina";
 import {
@@ -28,6 +29,7 @@ import {
   type EventoDettaglio,
   type EventoDirigenza,
   type EventoInput,
+  type TipoEvento,
   type Partecipante,
   type SocioRicerca,
 } from "@/lib/api/eventi";
@@ -47,6 +49,7 @@ const btnSecondario =
 
 interface FormEvento {
   titolo: string;
+  tipo: TipoEvento;
   sport: string[];
   data: string;
   ora_inizio: string;
@@ -59,6 +62,7 @@ interface FormEvento {
 
 const FORM_VUOTO: FormEvento = {
   titolo: "",
+  tipo: "partita",
   sport: ["pickleball", "badminton"],
   data: format(addDays(new Date(), 1), "yyyy-MM-dd"),
   ora_inizio: "18:30",
@@ -72,6 +76,7 @@ const FORM_VUOTO: FormEvento = {
 function formDaEvento(ev: EventoDirigenza): FormEvento {
   return {
     titolo: ev.titolo ?? "",
+    tipo: ev.tipo ?? "partita",
     sport: ev.sport,
     data: ev.data,
     ora_inizio: formattaOra(ev.ora_inizio),
@@ -117,6 +122,7 @@ export default function EventiDirigenzaPage() {
     }
     const payload: EventoInput = {
       titolo: form.titolo.trim() || null,
+      tipo: form.tipo,
       sport: form.sport,
       data: form.data,
       ora_inizio: form.ora_inizio,
@@ -183,6 +189,27 @@ export default function EventiDirigenzaPage() {
         <div className="space-y-4 rounded-xl border border-blue-200 bg-blue-50/40 p-4 sm:p-5">
           <h2 className="text-lg font-semibold text-gray-900">{editId ? "Modifica evento" : "Nuovo evento"}</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <fieldset className="sm:col-span-2">
+              <legend className="mb-1 text-xs font-medium text-gray-700">Tipo di evento</legend>
+              <div className="flex flex-wrap gap-4">
+                {(
+                  [
+                    ["partita", "Partita"],
+                    ["torneo", "Torneo (in evidenza e per primo nell'area soci)"],
+                  ] as const
+                ).map(([valore, etichetta]) => (
+                  <label key={valore} className="inline-flex items-center gap-1.5 text-sm">
+                    <input
+                      type="radio"
+                      name="tipo-evento"
+                      checked={form.tipo === valore}
+                      onChange={() => setForm({ ...form, tipo: valore })}
+                    />
+                    {etichetta}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             <label className="block sm:col-span-2">
               <span className="mb-1 block text-xs font-medium text-gray-700">Titolo (facoltativo)</span>
               <input
@@ -315,6 +342,7 @@ export default function EventiDirigenzaPage() {
                   <p className="text-sm text-gray-600">
                     {formattaOra(ev.ora_inizio)}–{formattaOra(ev.ora_fine)} · {etichettaSport(ev.sport)} · {formattaPrezzo(ev.prezzo_eur)}
                   </p>
+                  {ev.tipo === "torneo" && <BadgeTorneo className="mt-1" />}
                   {ev.titolo && <p className="text-sm text-gray-500">{ev.titolo}</p>}
                   <DescrizioneEvento
                     testo={ev.descrizione}

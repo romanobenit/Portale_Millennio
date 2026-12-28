@@ -134,6 +134,7 @@ class EventiService:
         return dict(
             id=ev.id,
             titolo=ev.titolo,
+            tipo=ev.tipo or "partita",
             descrizione=ev.descrizione,
             sport=list(ev.sport or []),
             data=ev.data,

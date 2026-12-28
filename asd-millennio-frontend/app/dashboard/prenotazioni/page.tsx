@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import { clsx } from "clsx";
 import { ContatorePresenze } from "@/components/eventi/ContatorePresenze";
 import { SchedePickleball } from "@/components/pickleball/SchedePickleball";
+import { BadgeTorneo } from "@/components/eventi/BadgeTorneo";
 import { DescrizioneEvento } from "@/components/eventi/DescrizioneEvento";
 import { Locandina } from "@/components/eventi/Locandina";
 import {
@@ -15,6 +16,7 @@ import {
   etichettaSport,
   fetchMieiEventi,
   fetchProssimiEventi,
+  ordinaPerPriorita,
   formattaDataEvento,
   formattaOra,
   formattaPrezzo,
@@ -57,7 +59,7 @@ export default function PrenotaEventiPage() {
   const carica = useCallback(async () => {
     try {
       const [ev, mie] = await Promise.all([fetchProssimiEventi(), fetchMieiEventi()]);
-      setEventi(ev);
+      setEventi(ordinaPerPriorita(ev));
       setMiei(mie);
       setErrore(null);
     } catch (e: unknown) {
@@ -253,13 +255,22 @@ export default function PrenotaEventiPage() {
             {eventi.map((ev) => {
               const mia = prenotatoPer.get(ev.id);
               return (
-                <div key={ev.id} className="flex flex-col gap-4 rounded-xl border border-gray-200 bg-white p-4">
+                <div
+                  key={ev.id}
+                  className={clsx(
+                    "flex flex-col gap-4 rounded-xl border p-4",
+                    ev.tipo === "torneo"
+                      ? "border-amber-300 bg-amber-50/60 ring-1 ring-amber-200 lg:col-span-2"
+                      : "border-gray-200 bg-white",
+                  )}
+                >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex min-w-0 gap-3">
                       {ev.locandina_url && (
                         <Locandina url={ev.locandina_url} titolo={ev.titolo} className="h-24 w-16 rounded-md" />
                       )}
                       <div className="min-w-0">
+                        {ev.tipo === "torneo" && <BadgeTorneo className="mb-1" />}
                         <p className="font-semibold capitalize text-gray-900">{formattaDataEvento(ev.data)}</p>
                         <p className="text-sm text-gray-600">
                           {formattaOra(ev.ora_inizio)}–{formattaOra(ev.ora_fine)} · {etichettaSport(ev.sport)}
