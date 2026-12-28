@@ -14,10 +14,8 @@ export interface EventoPubblico {
   ora_inizio: string; // HH:MM:SS
   ora_fine: string;
   prezzo_eur: string; // Decimal serializzato come stringa
-  posti_max: number;
-  partecipanti: number;
+  // Al pubblico e ai soci solo i posti liberi; presenze e lista d'attesa le vede la dirigenza
   posti_liberi: number;
-  in_lista_attesa: number;
   completo: boolean;
   stato: "programmato" | "annullato";
   locandina_url: string | null; // percorso sotto l'API, vedi urlLocandina()
@@ -50,6 +48,9 @@ export interface MieiEventi {
 }
 
 export interface EventoDirigenza extends EventoPubblico {
+  posti_max: number;
+  partecipanti: number;
+  in_lista_attesa: number;
   presenze_manuali: number;
   confermati_online: number;
   confermati_in_sede: number;

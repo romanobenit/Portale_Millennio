@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Section, SectionHeading } from "@/components/site/Section";
-import { ContatorePresenze } from "@/components/eventi/ContatorePresenze";
+import { clsx } from "clsx";
+import { PostiDisponibili } from "@/components/eventi/PostiDisponibili";
 import { DescrizioneEvento } from "@/components/eventi/DescrizioneEvento";
 import { Locandina } from "@/components/eventi/Locandina";
 import { portalLinks } from "@/lib/site";
@@ -69,13 +70,14 @@ export function ProssimiEventi() {
                 <p className="text-sm font-semibold uppercase tracking-wider text-white/80">
                   {primo.locandina_url ? "In evidenza" : "Il prossimo evento"}
                 </p>
-                <h3 className="mt-2 font-display text-2xl font-bold capitalize sm:text-3xl">
-                  {formattaDataEvento(primo.data)}
+                {/* Il titolo, se c'è, viene prima della data */}
+                <h3 className={clsx("mt-2 font-display text-2xl font-bold sm:text-3xl", !primo.titolo && "capitalize")}>
+                  {primo.titolo || formattaDataEvento(primo.data)}
                 </h3>
-                <p className="mt-1 text-lg">
+                {primo.titolo && <p className="mt-1 text-lg capitalize">{formattaDataEvento(primo.data)}</p>}
+                <p className={primo.titolo ? "text-white/90" : "mt-1 text-lg"}>
                   {formattaOra(primo.ora_inizio)}–{formattaOra(primo.ora_fine)} · {etichettaSport(primo.sport)}
                 </p>
-                {primo.titolo && <p className="mt-1 text-white/90">{primo.titolo}</p>}
                 <DescrizioneEvento
                   testo={primo.descrizione}
                   compatta
@@ -85,13 +87,7 @@ export function ProssimiEventi() {
                 <p className="mt-3 text-sm text-white/90">Ingresso {formattaPrezzo(primo.prezzo_eur)}</p>
               </div>
               <div className={primo.locandina_url ? "flex flex-col gap-4" : "flex flex-col gap-4 sm:items-end"}>
-                <ContatorePresenze
-                  partecipanti={primo.partecipanti}
-                  postiMax={primo.posti_max}
-                  inListaAttesa={primo.in_lista_attesa}
-                  completo={primo.completo}
-                  tono="scuro"
-                />
+                <PostiDisponibili postiLiberi={primo.posti_liberi} completo={primo.completo} tono="scuro" />
                 <Link
                   href={portalLinks.prenotaCampo}
                   className="rounded-lg bg-white px-5 py-2.5 text-center text-sm font-semibold text-brand-700 shadow-sm transition-colors hover:bg-brand-50"
@@ -112,22 +108,19 @@ export function ProssimiEventi() {
                     <Locandina url={ev.locandina_url} titolo={ev.titolo} className="h-20 w-14 rounded-md" />
                   )}
                   <div className="min-w-0">
-                  <p className="font-semibold capitalize text-slate-900">{formattaDataEvento(ev.data)}</p>
+                  <p className={clsx("font-semibold text-slate-900", !ev.titolo && "capitalize")}>
+                    {ev.titolo || formattaDataEvento(ev.data)}
+                  </p>
+                  {ev.titolo && <p className="text-sm capitalize text-slate-700">{formattaDataEvento(ev.data)}</p>}
                   <p className="text-sm text-slate-600">
                     {formattaOra(ev.ora_inizio)}–{formattaOra(ev.ora_fine)} · {etichettaSport(ev.sport)} ·{" "}
                     {formattaPrezzo(ev.prezzo_eur)}
                   </p>
-                  {ev.titolo && <p className="text-sm text-slate-500">{ev.titolo}</p>}
                   <DescrizioneEvento testo={ev.descrizione} compatta className="mt-1 text-sm text-slate-600" />
                   </div>
                 </div>
                 <div className="flex items-center gap-4 sm:shrink-0">
-                  <ContatorePresenze
-                    partecipanti={ev.partecipanti}
-                    postiMax={ev.posti_max}
-                    inListaAttesa={ev.in_lista_attesa}
-                    completo={ev.completo}
-                  />
+                  <PostiDisponibili postiLiberi={ev.posti_liberi} completo={ev.completo} />
                   <Link
                     href={portalLinks.prenotaCampo}
                     className="whitespace-nowrap rounded-lg bg-accent-500 px-3 py-1.5 text-sm font-semibold text-white hover:bg-accent-600"

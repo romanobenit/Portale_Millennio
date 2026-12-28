@@ -116,10 +116,9 @@ class EventoPubblicoResponse(BaseModel):
     ora_inizio: time
     ora_fine: time
     prezzo_eur: Decimal
-    posti_max: int
-    partecipanti: int          # prenotazioni confermate + correzione manuale
+    # Ai soci e al pubblico solo i posti ancora liberi: niente numero di partecipanti, posti massimi
+    # o lunghezza della lista d'attesa (da cui si ricaverebbero le presenze). Quelli li vede la dirigenza.
     posti_liberi: int          # tiene conto anche dei posti trattenuti nei checkout in corso
-    in_lista_attesa: int
     completo: bool
     stato: str
     # Percorso dell'immagine sotto /api/v1 (None = nessuna locandina)
@@ -185,6 +184,9 @@ class InAttesaResponse(BaseModel):
 
 
 class EventoDirigenzaResponse(EventoPubblicoResponse):
+    posti_max: int
+    partecipanti: int          # prenotazioni confermate + correzione manuale
+    in_lista_attesa: int
     presenze_manuali: int
     confermati_online: int
     confermati_in_sede: int
