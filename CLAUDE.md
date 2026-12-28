@@ -595,7 +595,13 @@ scope community social, moneta della community, trasferimenti fra soci e preliev
   Una partita ha come giocatori soci **o** ospiti (`partite_pickleball_giocatori.socio_id`/`ospite_id`).
 - Sesso e fascia d'età per i filtri della classifica sono **ricavati** da codice fiscale (giorno +40, omocodia)
   e data di nascita: nessun dato in più chiesto ai soci.
-- Endpoint: `/pickleball/{classifica,circuito,me,me/profilo,giocatori,partite,partite/{id}/conferma|contesta}`;
+- **Archivio partite** (`GET /pickleball/archivio?formato=&tipo=torneo|amichevole&torneo_id=&solo_mie=&page=&limit=`,
+  `modules/pickleball/archivio.py`; scheda «Archivio partite» in `/dashboard/pickleball/archivio`): tutte le partite
+  **confermate** del club per i soci autenticati, dalla più recente. Nomi abbreviati; minori, soci cancellati, chi ha
+  tolto `visibile_in_classifica` e gli ospiti nascosti o minorenni compaiono come «Giocatore». Chi guarda vede sempre il
+  proprio nome. Niente id dei giocatori né note. La sezione Pickleball dell'area soci ha tre schede (`SchedePickleball`):
+  «Unisciti ad una partita» (`/dashboard/prenotazioni`, dove apre la voce del menu), «Classifica e partite», «Archivio partite».
+- Endpoint: `/pickleball/{classifica,circuito,archivio,me,me/profilo,giocatori,partite,partite/{id}/conferma|contesta}`;
   dirigenza sotto `/dirigenza/pickleball` (dashboard, classifica e circuito completi, partite, inserimento,
   conferma/annulla, `tornei` CRUD + `import` + `piazzamenti`, `ospiti` + `invita`/`collega`, `config`).
   UI dirigenza a schede: Panoramica, Tornei, Ospiti, Impostazioni.
