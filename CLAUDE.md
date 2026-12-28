@@ -607,7 +607,10 @@ scope community social, moneta della community, trasferimenti fra soci e preliev
   `modules/pickleball/archivio.py`; scheda «Archivio partite» in `/dashboard/pickleball/archivio`): tutte le partite
   **confermate** del club per i soci autenticati, dalla più recente. Nomi abbreviati; minori, soci cancellati, chi ha
   tolto `visibile_in_classifica` e gli ospiti nascosti o minorenni compaiono come «Giocatore». Chi guarda vede sempre il
-  proprio nome. Niente id dei giocatori né note. La sezione Pickleball dell'area soci ha tre schede (`SchedePickleball`):
+  proprio nome. Niente id dei giocatori né note. Il menu dell'area soci ha **solo due voci**, «Il mio profilo» e «Pickleball»: le altre pagine sono schede
+  dentro le due sezioni, con gli indirizzi di sempre (componente comune `components/ui/Schede.tsx`). «Il mio profilo»
+  (`SchedeProfilo`, mostrate dal layout): Dati personali, Le mie tessere, I miei minori, **Saldo** (ex «Il mio
+  credito», `/dashboard/credito`), I miei voucher, Il mio sostegno, Sostieni e scegli ore. La sezione Pickleball ha tre schede (`SchedePickleball`):
   «Unisciti ad una partita» (`/dashboard/prenotazioni`, dove apre la voce del menu), «Classifica e partite», «Archivio partite».
 - Endpoint: `/pickleball/{classifica,circuito,archivio,me,me/profilo,giocatori,partite,partite/{id}/conferma|contesta}`;
   dirigenza sotto `/dirigenza/pickleball` (dashboard, classifica e circuito completi, partite, inserimento,

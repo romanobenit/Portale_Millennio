@@ -55,7 +55,7 @@ export default function CreditoPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Il mio credito</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Saldo</h1>
         <p className="mt-1 text-sm text-gray-500">
           Il credito si usa solo per i servizi della Millennio (per ora gli ingressi agli eventi) e non è trasferibile
           ad altri soci.
