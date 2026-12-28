@@ -506,7 +506,9 @@ nel database solo per lo storico (nessun modello ORM le usa più).
   pubblicamente da `GET /eventi/{id}/locandina?v=…` (URL versionato, cache lunga); compare in home e in
   `/dashboard/prenotazioni`.
   Cliccandola si apre a tutto schermo (componente `Locandina`): un clic la ingrandisce alla dimensione reale,
-  Esc / X / clic fuori la chiudono.
+  Esc / X / clic fuori la chiudono. Senza locandina, home, `/eventi` e area soci mostrano l'**immagine
+  predefinita** a tema pickleball (`public/images/evento-predefinito.svg`, decorativa, non ingrandibile); la
+  dirigenza vede solo le locandine vere.
 - **Tipo di evento** (`eventi_campo.tipo`: `partita`, predefinito, o `torneo`; vincolo in DB): lo sceglie la
   dirigenza nel modulo eventi. Nell'area soci («Unisciti ad una partita») i **tornei** compaiono **per primi**, a tutta
   larghezza e con l'etichetta «Torneo» (`ordinaPerPriorita` in `lib/api/eventi.ts`). Home e `/eventi` invariati.

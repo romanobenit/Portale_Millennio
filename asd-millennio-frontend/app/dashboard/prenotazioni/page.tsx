@@ -271,9 +271,7 @@ export default function PrenotaEventiPage() {
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex min-w-0 gap-3">
-                      {ev.locandina_url && (
-                        <Locandina url={ev.locandina_url} titolo={ev.titolo} className="h-24 w-16 rounded-md" />
-                      )}
+                      <Locandina url={ev.locandina_url} titolo={ev.titolo} className="h-24 w-16 rounded-md" />
                       <div className="min-w-0">
                         {ev.tipo === "torneo" && <BadgeTorneo className="mb-1" />}
                         <p className={clsx("font-semibold text-gray-900", !ev.titolo && "capitalize")}>

@@ -10,16 +10,47 @@ import { urlLocandina } from "@/lib/api/eventi";
  * ingrandisce alla dimensione reale (si scorre per vederla tutta), un altro la riadatta allo schermo.
  * Si chiude con Esc, con la X o cliccando fuori dall'immagine.
  * `intera` la mostra senza ritagli (evidenza); altrimenti è una miniatura ritagliata.
+ * Senza `url` (evento senza locandina) mostra l'immagine predefinita a tema pickleball, non ingrandibile.
  */
+export const IMMAGINE_EVENTO_PREDEFINITA = "/images/evento-predefinito.svg";
+
 export function Locandina({
   url,
   titolo,
   intera = false,
   className,
 }: {
-  url: string;
+  url: string | null;
   titolo?: string | null;
   intera?: boolean;
+  className?: string;
+}) {
+  if (!url) {
+    return (
+      <div className={clsx("block shrink-0 overflow-hidden", className)}>
+        {/* Decorativa: il titolo e la data dell'evento sono già nel testo accanto */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={IMMAGINE_EVENTO_PREDEFINITA}
+          alt=""
+          aria-hidden="true"
+          className={intera ? "h-auto w-full" : "h-full w-full object-cover object-top"}
+        />
+      </div>
+    );
+  }
+  return <LocandinaIngrandibile url={url} titolo={titolo} intera={intera} className={className} />;
+}
+
+function LocandinaIngrandibile({
+  url,
+  titolo,
+  intera,
+  className,
+}: {
+  url: string;
+  titolo?: string | null;
+  intera: boolean;
   className?: string;
 }) {
   const src = urlLocandina(url);
